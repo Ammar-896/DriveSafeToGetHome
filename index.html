@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DriveSafeToGetHome — A TKE Initiative</title>
+  <title>DriveSafeToGetHome</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,9 +15,9 @@
       theme: {
         extend: {
           colors: {
-            navy:   { DEFAULT: '#0B1E3F', 800: '#0d2347', 700: '#112c59', 600: '#15376d' },
-            slate:  { hero: '#1C2B45', mid: '#2E3D55', light: '#8FA0B8' },
-            orange: { DEFAULT: '#F26522', light: '#FF8040', dark: '#C04F10' },
+            dark:  { DEFAULT: '#0D0F14', 800: '#13161D', 700: '#1A1E27', 600: '#222733' },
+            slate: { hero: '#1C2230', mid: '#4A5568', light: '#8892A4' },
+            amber: { DEFAULT: '#f59e0b', light: '#fbbf24', dark: '#d97706' },
           },
           fontFamily: {
             display: ['"Barlow Condensed"', 'sans-serif'],
@@ -31,51 +31,57 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: #f4f6f9; }
+    body { font-family: "DM Sans", sans-serif; background: #0D0F14; color: #e2e8f0; }
 
-    /* ── Diagonal accent stripe ── */
-    .hero-diagonal::after {
-      content: '';
+    .section-diagonal::after {
+      content: "";
       position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 100%;
-      height: 80px;
-      background: #f4f6f9;
-      clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
+      bottom: -2px; left: 0;
+      width: 100%; height: 70px;
+      background: #0D0F14;
+      clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%);
     }
 
-    /* ── Orange underline on headings ── */
-    .accent-underline {
-      display: inline-block;
-      position: relative;
-    }
+    .accent-underline { display: inline-block; position: relative; }
     .accent-underline::after {
-      content: '';
+      content: "";
       position: absolute;
-      left: 0; bottom: -6px;
-      width: 60px; height: 4px;
-      background: #F26522;
+      left: 0; bottom: -8px;
+      width: 56px; height: 3px;
+      background: #f59e0b;
       border-radius: 2px;
     }
 
-    /* ── Navbar glass ── */
     .navbar-glass {
-      backdrop-filter: blur(12px);
-      background: rgba(11,30,63,0.92);
-      border-bottom: 1px solid rgba(242,101,34,0.18);
+      backdrop-filter: blur(16px);
+      background: rgba(13,15,20,0.94);
+      border-bottom: 1px solid rgba(245,158,11,0.12);
     }
 
-    /* ── Card hover ── */
-    .rule-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
+    .rule-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
     .rule-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(11,30,63,0.18);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      border-color: rgba(245,158,11,0.35) !important;
     }
 
-    /* ── Timer ring ── */
+    /* 3-Second Rule section — dark high-contrast spotlight */
+    .three-sec-bg {
+      background: linear-gradient(160deg, #0D0F14 0%, #111418 55%, #0D0F14 100%);
+      border-top: 1px solid rgba(245,158,11,0.1);
+      border-bottom: 1px solid rgba(245,158,11,0.1);
+    }
+    .three-sec-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    }
+    .three-sec-card:hover {
+      background: rgba(245,158,11,0.05);
+      border-color: rgba(245,158,11,0.3);
+      transform: translateY(-3px);
+    }
+
     @keyframes dashAnim {
       from { stroke-dashoffset: 283; }
       to   { stroke-dashoffset: 0; }
@@ -85,187 +91,173 @@
       stroke-dashoffset: 283;
       transition: none;
     }
-    .ring-animate.running {
-      animation: dashAnim 3s linear forwards;
-    }
 
-    /* ── Fade-in on scroll ── */
     .reveal {
       opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
+    .reveal.visible { opacity: 1; transform: none; }
 
-    /* ── Hero text pop ── */
     @keyframes heroIn {
-      from { opacity:0; transform: translateY(24px); }
+      from { opacity:0; transform: translateY(20px); }
       to   { opacity:1; transform: none; }
     }
     .hero-line { animation: heroIn 0.8s ease both; }
-    .hero-line:nth-child(1) { animation-delay: 0.1s; }
-    .hero-line:nth-child(2) { animation-delay: 0.3s; }
-    .hero-line:nth-child(3) { animation-delay: 0.5s; }
-    .hero-line:nth-child(4) { animation-delay: 0.7s; }
+    .hero-line:nth-child(1) { animation-delay: 0.05s; }
+    .hero-line:nth-child(2) { animation-delay: 0.2s; }
+    .hero-line:nth-child(3) { animation-delay: 0.35s; }
+    .hero-line:nth-child(4) { animation-delay: 0.5s; }
+    .hero-line:nth-child(5) { animation-delay: 0.65s; }
 
-    /* ── Mobile menu ── */
     #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-    #mobile-menu.open { max-height: 400px; }
+    #mobile-menu.open { max-height: 420px; }
 
-    /* ── Stat pulse ── */
-    @keyframes pulse-ring {
-      0%   { box-shadow: 0 0 0 0 rgba(242,101,34,0.4); }
-      70%  { box-shadow: 0 0 0 14px rgba(242,101,34,0); }
-      100% { box-shadow: 0 0 0 0 rgba(242,101,34,0); }
+    @keyframes amber-pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(245,158,11,0.3); }
+      70%  { box-shadow: 0 0 0 10px rgba(245,158,11,0); }
+      100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); }
     }
-    .stat-pulse { animation: pulse-ring 2.5s infinite; }
+    .logo-pulse { animation: amber-pulse 3s infinite; }
 
-    /* ── Noise overlay ── */
-    .hero-noise {
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-      background-size: 200px;
-    }
-
-    /* ── Orange diagonal block ── */
-    .orange-slant {
-      background: #F26522;
-      clip-path: polygon(0 0, 100% 8%, 100% 100%, 0 92%);
-    }
-
-    /* ── Roadline animation ── */
     @keyframes roadScroll {
       from { transform: translateX(0); }
       to   { transform: translateX(-50%); }
     }
-    .road-lines { animation: roadScroll 6s linear infinite; }
+    .road-lines { animation: roadScroll 7s linear infinite; }
 
-    /* ── Commitment gradient ── */
-    .commitment-bg {
-      background: linear-gradient(135deg, #0B1E3F 0%, #1C2B45 50%, #0d2347 100%);
+    .amber-slant {
+      background: #f59e0b;
+      clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 90%);
     }
+
+    .mission-bg {
+      background: linear-gradient(135deg, #0D0F14 0%, #13161D 50%, #0D0F14 100%);
+    }
+
+    .hero-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    .glow-amber { text-shadow: 0 0 40px rgba(245,158,11,0.35); }
+
+    .tip-panel { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+
+    .tke-logo-nav    { height: 30px; width: auto; object-fit: contain; }
+    .tke-logo-footer { height: 26px; width: auto; object-fit: contain; }
   </style>
 </head>
-<body class="text-navy">
+<body>
 
-<!-- ════════════════════════════════════════════
-     NAVBAR
-════════════════════════════════════════════ -->
+<!-- ════════════════ NAVBAR ════════════════ -->
 <nav class="navbar-glass fixed top-0 left-0 right-0 z-50 py-3 px-6 md:px-12">
   <div class="max-w-7xl mx-auto flex items-center justify-between">
 
-    <!-- Logo -->
-    <a href="#" class="flex items-center gap-3 group">
-      <!-- TKE SVG Logo Badge -->
-      <div class="w-10 h-10 rounded-lg bg-orange-DEFAULT flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform stat-pulse">
-        <span class="font-display font-900 text-white text-sm tracking-wider leading-none">TKE</span>
+    <a href="#home" class="flex items-center gap-3 group">
+      <div class="rounded-lg overflow-hidden logo-pulse flex-shrink-0" style="padding:5px 8px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08);">
+        <img src="data:image/jpeg;base64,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" alt="TKE" class="tke-logo-nav" />
       </div>
       <div class="leading-tight">
         <p class="font-display font-800 text-white text-lg tracking-wide leading-none">DriveSafe</p>
-        <p class="text-orange-DEFAULT font-display font-600 text-xs tracking-widest uppercase">To Get Home</p>
+        <p class="font-display font-600 text-amber-DEFAULT text-xs tracking-widest uppercase">To Get Home</p>
       </div>
     </a>
 
-    <!-- Desktop nav -->
-    <ul class="hidden md:flex items-center gap-8 font-body font-500 text-sm text-slate-light">
-      <li><a href="#three-second" class="hover:text-orange-DEFAULT transition-colors">3-Second Rule</a></li>
-      <li><a href="#global-rules" class="hover:text-orange-DEFAULT transition-colors">Safety Rules</a></li>
-      <li><a href="#commitment" class="hover:text-orange-DEFAULT transition-colors">TKE Commitment</a></li>
+    <ul class="hidden md:flex items-center gap-7 font-body text-sm text-slate-light">
+      <li><a href="#home"         class="hover:text-amber-DEFAULT transition-colors">Home</a></li>
+      <li><a href="#three-second" class="hover:text-amber-DEFAULT transition-colors">The 3s Rule</a></li>
+      <li><a href="#global-rules" class="hover:text-amber-DEFAULT transition-colors">Global Rules</a></li>
     </ul>
 
-    <!-- Hamburger -->
     <button id="menu-btn" class="md:hidden text-white focus:outline-none" aria-label="Toggle menu">
       <i id="menu-icon" class="fas fa-bars text-xl"></i>
     </button>
   </div>
 
-  <!-- Mobile menu -->
   <div id="mobile-menu">
     <ul class="flex flex-col gap-1 px-4 py-4 font-body text-slate-light text-sm border-t border-white/10 mt-3">
-      <li><a href="#three-second" class="block py-2 hover:text-orange-DEFAULT" onclick="closeMobile()">3-Second Rule</a></li>
-      <li><a href="#global-rules" class="block py-2 hover:text-orange-DEFAULT" onclick="closeMobile()">Safety Rules</a></li>
-      <li><a href="#commitment" class="block py-2 hover:text-orange-DEFAULT" onclick="closeMobile()">TKE Commitment</a></li>
-      <li class="pt-2"><a href="#commitment" class="block text-center bg-orange-DEFAULT text-white py-2.5 rounded-full font-600" onclick="closeMobile()">Join the Pledge</a></li>
+      <li><a href="#home"         class="block py-2 hover:text-amber-DEFAULT" onclick="closeMobile()">Home</a></li>
+      <li><a href="#three-second" class="block py-2 hover:text-amber-DEFAULT" onclick="closeMobile()">The 3s Rule</a></li>
+      <li><a href="#global-rules" class="block py-2 hover:text-amber-DEFAULT" onclick="closeMobile()">Global Rules</a></li>
     </ul>
   </div>
 </nav>
 
 
-<!-- ════════════════════════════════════════════
-     HERO
-════════════════════════════════════════════ -->
-<section class="hero-diagonal hero-noise relative overflow-hidden pt-24 pb-28 md:pt-36 md:pb-40"
-         style="background: linear-gradient(135deg,#0B1E3F 0%,#1C2B45 60%,#112c59 100%);">
+<!-- ════════════════ HERO ════════════════ -->
+<section id="home" class="section-diagonal hero-noise relative overflow-hidden pt-28 pb-36 md:pt-40 md:pb-48"
+         style="background: linear-gradient(135deg, #0D0F14 0%, #13161D 55%, #0D0F14 100%);">
 
-  <!-- Decorative road lines -->
-  <div class="absolute bottom-16 left-0 right-0 h-12 overflow-hidden opacity-20 pointer-events-none">
+  <!-- Scrolling road dashes -->
+  <div class="absolute bottom-16 left-0 right-0 h-10 overflow-hidden opacity-10 pointer-events-none">
     <div class="road-lines flex gap-16 w-[200%]">
       <div class="flex gap-16">
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
       </div>
       <div class="flex gap-16">
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
-        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
+        <div class="w-20 h-1.5 rounded-full self-center" style="background:rgba(255,255,255,0.7);"></div>
       </div>
     </div>
   </div>
 
-  <!-- Orange vertical accent bar -->
-  <div class="hidden lg:block absolute top-0 right-40 h-full w-1 bg-gradient-to-b from-orange-DEFAULT/0 via-orange-DEFAULT/50 to-orange-DEFAULT/0"></div>
+  <!-- Vertical accent line -->
+  <div class="hidden lg:block absolute top-0 right-48 h-full w-px"
+       style="background: linear-gradient(to bottom, transparent, rgba(245,158,11,0.25), transparent);"></div>
 
   <div class="relative max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center">
 
-    <!-- Text -->
     <div>
 
-      <h1 class="hero-line font-display font-900 uppercase leading-none mb-4" style="color:#fff; font-size:clamp(3.5rem,8vw,6.5rem); line-height:0.92;">
+      <h1 class="hero-line font-display font-900 uppercase leading-none mb-5 glow-amber"
+          style="color:#ffffff; font-size:clamp(3rem,7.5vw,6rem); line-height:0.9;">
         Drive Safe<br/>
-        <span style="color:#F26522; -webkit-text-stroke:0 transparent;">To Get</span><br/>
+        <span style="color:#f59e0b;">To Get</span><br/>
         Home.
       </h1>
 
       <p class="hero-line font-body text-slate-light text-base md:text-lg leading-relaxed max-w-lg mb-8">
-        Increase global road safety by equipping every driver with the knowledge and habits to protect lives — including their own.
+        Every year, 1.35 million lives are lost on the roads worldwide, with 94% of accidents caused by human error. The simple 3-second rule can create a life-saving gap between you and the vehicle ahead, giving you crucial time to react and avoid collisions. Drive safe, always.
       </p>
 
       <div class="hero-line flex flex-wrap gap-4">
         <a href="#three-second"
-           class="inline-flex items-center gap-2 bg-orange-DEFAULT text-white font-display font-700 uppercase tracking-wider px-7 py-3.5 rounded-full hover:bg-orange-light transition-colors shadow-lg text-base">
-          <i class="fas fa-play-circle"></i> Start Learning
+           class="inline-flex items-center gap-2 font-display font-700 uppercase tracking-wider px-7 py-3.5 rounded-full transition-colors shadow-lg text-sm"
+           style="background:#f59e0b; color:#0D0F14;"
+           onmouseenter="this.style.background='#fbbf24'" onmouseleave="this.style.background='#f59e0b'">
+          <i class="fas fa-play-circle"></i> The 3s Rule
         </a>
         <a href="#global-rules"
-           class="inline-flex items-center gap-2 border border-white/30 text-white font-display font-600 uppercase tracking-wider px-7 py-3.5 rounded-full hover:border-orange-DEFAULT hover:text-orange-DEFAULT transition-colors text-base">
-          <i class="fas fa-book-open"></i> Safety Rules
+           class="inline-flex items-center gap-2 border border-white/20 text-white font-display font-600 uppercase tracking-wider px-7 py-3.5 rounded-full hover:border-amber-DEFAULT hover:text-amber-DEFAULT transition-colors text-sm">
+          <i class="fas fa-book-open"></i> Global Rules
         </a>
       </div>
 
-      <!-- Stats row -->
-      <div class="hero-line flex gap-8 mt-12 pt-8 border-t border-white/10">
+      <div class="hero-line flex gap-8 mt-12 pt-8" style="border-top:1px solid rgba(255,255,255,0.07);">
         <div>
-          <p class="font-display font-900 text-orange-DEFAULT text-3xl leading-none">1.35M</p>
-          <p class="text-slate-light text-xs mt-1 font-body">Road deaths per year globally</p>
+          <p class="font-display font-900 text-amber-DEFAULT text-3xl leading-none">1.35M</p>
+          <p class="text-slate-light text-xs mt-1 font-body">Road deaths per year</p>
         </div>
-        <div class="w-px bg-white/10"></div>
+        <div style="width:1px; background:rgba(255,255,255,0.08);"></div>
         <div>
           <p class="font-display font-900 text-white text-3xl leading-none">94%</p>
           <p class="text-slate-light text-xs mt-1 font-body">Caused by human error</p>
         </div>
-        <div class="w-px bg-white/10"></div>
+        <div style="width:1px; background:rgba(255,255,255,0.08);"></div>
         <div>
           <p class="font-display font-900 text-white text-3xl leading-none">3s</p>
           <p class="text-slate-light text-xs mt-1 font-body">Gap that saves your life</p>
@@ -273,31 +265,30 @@
       </div>
     </div>
 
-    <!-- Hero visual card -->
     <div class="hidden md:flex justify-center items-center">
       <div class="relative">
-        <!-- Big circle backdrop -->
-        <div class="w-80 h-80 rounded-full border-2 border-orange-DEFAULT/20 flex items-center justify-center"
-             style="background:rgba(242,101,34,0.05);">
-          <div class="w-64 h-64 rounded-full border border-orange-DEFAULT/30 flex items-center justify-center"
-               style="background:rgba(242,101,34,0.08);">
+        <div class="w-80 h-80 rounded-full border flex items-center justify-center"
+             style="border-color:rgba(245,158,11,0.12); background:radial-gradient(circle, rgba(245,158,11,0.05) 0%, transparent 70%);">
+          <div class="w-64 h-64 rounded-full border flex items-center justify-center"
+               style="border-color:rgba(245,158,11,0.18); background:rgba(245,158,11,0.03);">
             <div class="text-center">
-              <i class="fas fa-car text-orange-DEFAULT text-7xl mb-4 drop-shadow-lg"></i>
+              <i class="fas fa-car text-amber-DEFAULT text-7xl mb-4"
+                 style="filter:drop-shadow(0 0 18px rgba(245,158,11,0.45));"></i>
               <p class="font-display font-800 text-white text-5xl uppercase leading-none">Safe</p>
-              <p class="font-display font-600 text-orange-DEFAULT text-2xl uppercase tracking-widest">Always</p>
+              <p class="font-display font-600 text-amber-DEFAULT text-xl uppercase tracking-widest">Always</p>
             </div>
           </div>
         </div>
-        <!-- Floating badges -->
-        <div class="absolute -top-4 -right-6 bg-navy-800 border border-orange-DEFAULT/40 rounded-xl px-4 py-2.5 shadow-xl">
-          <p class="font-display font-700 text-orange-DEFAULT text-2xl leading-none">3s</p>
+        <!-- Floating 3s badge -->
+        <div class="absolute -top-3 -right-4 rounded-xl px-4 py-2.5 shadow-xl"
+             style="background:#13161D; border:1px solid rgba(245,158,11,0.28);">
+          <p class="font-display font-700 text-amber-DEFAULT text-2xl leading-none">3s</p>
           <p class="text-slate-light text-xs font-body">Following Gap</p>
         </div>
-        <div class="absolute -bottom-4 -left-8 bg-navy-800 border border-white/10 rounded-xl px-4 py-2.5 shadow-xl">
-          <div class="flex items-center gap-2">
-            <i class="fas fa-check-circle text-green-400 text-sm"></i>
-            <p class="text-white text-xs font-body font-600">Eyes on Road</p>
-          </div>
+        <div class="absolute -bottom-3 -left-6 rounded-xl px-4 py-2.5 shadow-xl flex items-center gap-2"
+             style="background:#13161D; border:1px solid rgba(255,255,255,0.07);">
+          <i class="fas fa-check-circle text-green-400 text-sm"></i>
+          <p class="text-white text-xs font-body">Eyes on Road</p>
         </div>
       </div>
     </div>
@@ -306,22 +297,27 @@
 </section>
 
 
-<!-- ════════════════════════════════════════════
-     3-SECOND RULE
-════════════════════════════════════════════ -->
-<section id="three-second" class="py-20 md:py-28 bg-f4f6f9" style="background:#f4f6f9;">
-  <div class="max-w-7xl mx-auto px-6 md:px-12">
+<!-- ════════════════ 3-SECOND RULE ════════════════ -->
+<section id="three-second" class="three-sec-bg py-20 md:py-28 relative">
 
-    <!-- Header -->
+  <!-- Ambient glow -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full"
+         style="background:radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 65%);"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-6 md:px-12">
+
     <div class="reveal text-center mb-16">
-      <span class="inline-block bg-orange-DEFAULT/10 text-orange-DEFAULT font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-4">
+      <span class="inline-block border font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-5"
+            style="background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.28); color:#f59e0b;">
         Core Principle
       </span>
-      <h2 class="font-display font-900 uppercase text-navy text-5xl md:text-6xl leading-none mb-4 accent-underline">
+      <h2 class="font-display font-900 uppercase text-white text-5xl md:text-6xl leading-none mb-4 glow-amber accent-underline">
         The 3-Second Rule
       </h2>
-      <p class="font-body text-slate-mid text-base md:text-lg max-w-2xl mx-auto mt-6">
-        Always maintain a <strong class="text-orange-DEFAULT">3-second following gap</strong> between your vehicle and the car ahead — the single most effective habit to prevent rear-end collisions.
+      <p class="font-body text-slate-light text-base md:text-lg max-w-2xl mx-auto mt-7">
+        Maintain a <strong class="text-white">3-second gap</strong> between your vehicle and the car ahead — the single most effective habit to prevent rear-end collisions.
       </p>
     </div>
 
@@ -330,276 +326,369 @@
       <!-- Interactive Timer -->
       <div class="reveal flex flex-col items-center">
         <div class="relative w-56 h-56 mb-6">
-          <!-- Track circle -->
           <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="45" fill="none" stroke="#e2e8f0" stroke-width="6"/>
+            <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="5"/>
             <circle id="timer-ring" cx="50" cy="50" r="45" fill="none"
-                    stroke="#F26522" stroke-width="6" stroke-linecap="round"
+                    stroke="#f59e0b" stroke-width="5" stroke-linecap="round"
                     class="ring-animate"
-                    style="stroke-dasharray:283;stroke-dashoffset:283;"/>
+                    style="stroke-dasharray:283; stroke-dashoffset:283; filter:drop-shadow(0 0 6px rgba(245,158,11,0.5));"/>
           </svg>
-          <!-- Inner display -->
           <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <span id="timer-count" class="font-display font-900 text-navy text-7xl leading-none">3</span>
+            <span id="timer-count" class="font-display font-900 text-white text-7xl leading-none glow-amber">3</span>
             <span class="font-body text-slate-light text-sm">seconds</span>
           </div>
         </div>
 
         <button id="timer-btn" onclick="startTimer()"
-                class="inline-flex items-center gap-2 bg-orange-DEFAULT text-white font-display font-700 uppercase tracking-wider px-8 py-3.5 rounded-full hover:bg-orange-light transition-colors shadow-lg text-base">
+                class="inline-flex items-center gap-2 font-display font-700 uppercase tracking-wider px-8 py-3.5 rounded-full transition-colors shadow-lg text-sm"
+                style="background:#f59e0b; color:#0D0F14;"
+                onmouseenter="this.style.background='#fbbf24'" onmouseleave="this.style.background='#f59e0b'">
           <i id="timer-icon" class="fas fa-play"></i>
           <span id="timer-label">Start Simulation</span>
         </button>
-        <p id="timer-msg" class="mt-4 font-body text-slate-mid text-sm text-center max-w-xs h-5"></p>
+        <p id="timer-msg" class="mt-4 font-body text-slate-light text-sm text-center max-w-xs h-5"></p>
       </div>
 
-      <!-- Steps breakdown -->
-      <div class="reveal space-y-5">
-        <div class="flex gap-4 items-start p-5 bg-white rounded-2xl shadow-sm border-l-4 border-orange-DEFAULT rule-card">
-          <div class="w-10 h-10 rounded-full bg-orange-DEFAULT/10 flex items-center justify-center flex-shrink-0">
-            <span class="font-display font-900 text-orange-DEFAULT text-xl">1</span>
+      <!-- Steps -->
+      <div class="reveal space-y-4">
+        <div class="three-sec-card flex gap-4 items-start p-5 rounded-2xl rule-card"
+             style="border-left:3px solid #f59e0b !important;">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+               style="background:rgba(245,158,11,0.1);">
+            <span class="font-display font-900 text-amber-DEFAULT text-xl">1</span>
           </div>
           <div>
-            <h3 class="font-display font-700 text-navy text-xl uppercase mb-1">Pick a Fixed Object</h3>
-            <p class="font-body text-slate-mid text-sm leading-relaxed">Watch the vehicle ahead pass a stationary reference — a road sign, bridge pillar, or tree.</p>
+            <h3 class="font-display font-700 text-white text-xl uppercase mb-1">Pick a Fixed Object</h3>
+            <p class="font-body text-slate-light text-sm leading-relaxed">Watch the vehicle ahead pass a stationary reference — a road sign, bridge pillar, or tree.</p>
           </div>
         </div>
 
-        <div class="flex gap-4 items-start p-5 bg-white rounded-2xl shadow-sm border-l-4 border-navy rule-card">
-          <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center flex-shrink-0">
-            <span class="font-display font-900 text-navy text-xl">2</span>
+        <div class="three-sec-card flex gap-4 items-start p-5 rounded-2xl rule-card"
+             style="border-left:3px solid rgba(255,255,255,0.18) !important;">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+               style="background:rgba(255,255,255,0.05);">
+            <span class="font-display font-900 text-white text-xl">2</span>
           </div>
           <div>
-            <h3 class="font-display font-700 text-navy text-xl uppercase mb-1">Count Three Seconds</h3>
-            <p class="font-body text-slate-mid text-sm leading-relaxed">Say "one-thousand-one, one-thousand-two, one-thousand-three." Your car should reach that point on count three — no sooner.</p>
+            <h3 class="font-display font-700 text-white text-xl uppercase mb-1">Count Three Seconds</h3>
+            <p class="font-body text-slate-light text-sm leading-relaxed">Say "one-thousand-one, one-thousand-two, one-thousand-three." Your vehicle should not reach that point before count three.</p>
           </div>
         </div>
 
-        <div class="flex gap-4 items-start p-5 bg-white rounded-2xl shadow-sm border-l-4 border-green-500 rule-card">
-          <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0">
-            <span class="font-display font-900 text-green-600 text-xl">3</span>
+        <div class="three-sec-card flex gap-4 items-start p-5 rounded-2xl rule-card"
+             style="border-left:3px solid #4ade80 !important;">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+               style="background:rgba(74,222,128,0.1);">
+            <span class="font-display font-900 text-green-400 text-xl">3</span>
           </div>
           <div>
-            <h3 class="font-display font-700 text-navy text-xl uppercase mb-1">Adjust Your Speed</h3>
-            <p class="font-body text-slate-mid text-sm leading-relaxed">If you arrive early, ease off the accelerator. In rain, fog, or darkness — double it to <strong class="text-orange-DEFAULT">6 seconds</strong>.</p>
+            <h3 class="font-display font-700 text-white text-xl uppercase mb-1">Adjust Your Speed</h3>
+            <p class="font-body text-slate-light text-sm leading-relaxed">Arrive early? Ease off. In rain, fog, or at night — extend to <strong style="color:#f59e0b;">6 seconds</strong> minimum.</p>
           </div>
         </div>
 
-        <!-- Condition banner -->
-        <div class="p-4 rounded-2xl flex items-center gap-4"
-             style="background:linear-gradient(135deg,#0B1E3F,#1C2B45); border:1px solid rgba(242,101,34,0.25);">
-          <i class="fas fa-cloud-rain text-orange-DEFAULT text-2xl flex-shrink-0"></i>
+        <div class="flex items-center gap-4 p-4 rounded-2xl"
+             style="background:rgba(245,158,11,0.06); border:1px solid rgba(245,158,11,0.2);">
+          <i class="fas fa-cloud-rain text-amber-DEFAULT text-xl flex-shrink-0"></i>
           <p class="font-body text-slate-light text-sm leading-relaxed">
-            In <strong class="text-white">adverse conditions</strong> (rain, ice, fog, night) always extend to a 
-            <strong class="text-orange-DEFAULT">6-second gap</strong> minimum.
+            <strong class="text-white">Adverse conditions</strong> — rain, ice, fog, night — always require a
+            <strong style="color:#f59e0b;">6-second gap</strong>.
           </p>
         </div>
       </div>
+
     </div>
   </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
-     ORANGE DIVIDER
-════════════════════════════════════════════ -->
-<div class="orange-slant py-10 md:py-14">
+<!-- ════════════════ AMBER DIVIDER ════════════════ -->
+<div class="amber-slant py-10 md:py-12">
   <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
-    <p class="font-display font-900 uppercase text-white text-3xl md:text-4xl leading-tight tracking-wide">
-      Every second of distance = a lifetime saved.
+    <p class="font-display font-900 uppercase text-dark-DEFAULT text-2xl md:text-3xl tracking-wide">
+      Every second of distance is a life preserved.
     </p>
   </div>
 </div>
 
 
-<!-- ════════════════════════════════════════════
-     GLOBAL SAFETY RULES
-════════════════════════════════════════════ -->
-<section id="global-rules" class="py-20 md:py-28" style="background:#f4f6f9;">
+<!-- ════════════════ GLOBAL RULES ════════════════ -->
+<section id="global-rules" class="py-20 md:py-28" style="background:#0D0F14;">
   <div class="max-w-7xl mx-auto px-6 md:px-12">
 
     <div class="reveal mb-16">
-      <span class="inline-block bg-navy/10 text-navy font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-4">
+      <span class="inline-block font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-4"
+            style="background:rgba(245,158,11,0.08); color:#f59e0b; border:1px solid rgba(245,158,11,0.18);">
         Global Standards
       </span>
-      <h2 class="font-display font-900 uppercase text-navy text-5xl md:text-6xl leading-none accent-underline">
+      <h2 class="font-display font-900 uppercase text-white text-5xl md:text-6xl leading-none accent-underline">
         Core Safety Rules
       </h2>
-      <p class="font-body text-slate-mid text-base md:text-lg max-w-xl mt-6">
-        Adopted from international road safety frameworks and applied by responsible drivers everywhere.
+      <p class="font-body text-slate-light text-base md:text-lg max-w-xl mt-7">
+        Evidence-based standards drawn from international road safety frameworks — non-negotiable for every driver.
       </p>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
-      <!-- Card 1 -->
-      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
-        <div class="w-14 h-14 rounded-xl bg-orange-DEFAULT/10 flex items-center justify-center mb-5">
-          <i class="fas fa-tachometer-alt text-orange-DEFAULT text-2xl"></i>
+      <!-- Speed Limits -->
+      <div class="reveal rule-card rounded-2xl p-6 flex flex-col"
+           style="background:#13161D; border:1px solid rgba(255,255,255,0.06);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+             style="background:rgba(245,158,11,0.1);">
+          <i class="fas fa-tachometer-alt text-amber-DEFAULT text-xl"></i>
         </div>
-        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Speed Limits</h3>
-        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">Obey posted limits at all times. Speed is a factor in over 30% of fatal crashes. Reduce speed in residential zones to protect pedestrians and cyclists.</p>
-        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-orange-DEFAULT font-body font-600">
-          <i class="fas fa-circle-info"></i> UN Global Road Safety Goal
+        <h3 class="font-display font-800 uppercase text-white text-xl mb-2 leading-none">Speed Limits</h3>
+        <p class="font-body text-slate-light text-sm leading-relaxed flex-1">Obey posted limits at all times. Speed contributes to over 30% of fatal crashes. Reduce in residential zones — no exception.</p>
+        <div class="mt-5 pt-4 flex items-center gap-2 text-xs text-amber-DEFAULT font-body"
+             style="border-top:1px solid rgba(255,255,255,0.05);">
+          <i class="fas fa-circle-info"></i> UN Road Safety Goals
         </div>
       </div>
 
-      <!-- Card 2 -->
-      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
-        <div class="w-14 h-14 rounded-xl bg-navy/10 flex items-center justify-center mb-5">
-          <i class="fas fa-mobile-screen-button text-navy text-2xl"></i>
+      <!-- Zero Distractions -->
+      <div class="reveal rule-card rounded-2xl p-6 flex flex-col"
+           style="background:#13161D; border:1px solid rgba(255,255,255,0.06);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+             style="background:rgba(255,255,255,0.05);">
+          <i class="fas fa-mobile-screen-button text-slate-light text-xl"></i>
         </div>
-        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Zero Distractions</h3>
-        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">A 5-second glance at your phone at 60 km/h covers the length of a football field blindly. Put it down — no message is worth your life or another's.</p>
-        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-navy font-body font-600">
-          <i class="fas fa-circle-info"></i> WHO Distracted Driving Report
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
-        <div class="w-14 h-14 rounded-xl bg-orange-DEFAULT/10 flex items-center justify-center mb-5">
-          <i class="fas fa-arrow-turn-right text-orange-DEFAULT text-2xl"></i>
-        </div>
-        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Signal Always</h3>
-        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">Indicate every lane change and turn, at least 3 seconds before the manoeuvre. Consistent signalling reduces side-impact collisions by up to 22%.</p>
-        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-orange-DEFAULT font-body font-600">
-          <i class="fas fa-circle-info"></i> NHTSA Research Data
+        <h3 class="font-display font-800 uppercase text-white text-xl mb-2 leading-none">Zero Distractions</h3>
+        <p class="font-body text-slate-light text-sm leading-relaxed flex-1">A 5-second glance at 60 km/h covers a football field blind. Put the phone down — every trip, no exceptions.</p>
+        <div class="mt-5 pt-4 flex items-center gap-2 text-xs text-slate-light font-body"
+             style="border-top:1px solid rgba(255,255,255,0.05);">
+          <i class="fas fa-circle-info"></i> WHO Distracted Driving
         </div>
       </div>
 
-      <!-- Card 4 -->
-      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
-        <div class="w-14 h-14 rounded-xl bg-navy/10 flex items-center justify-center mb-5">
-          <i class="fas fa-snowflake text-navy text-2xl"></i>
+      <!-- Signal Always -->
+      <div class="reveal rule-card rounded-2xl p-6 flex flex-col"
+           style="background:#13161D; border:1px solid rgba(255,255,255,0.06);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+             style="background:rgba(245,158,11,0.1);">
+          <i class="fas fa-arrow-turn-right text-amber-DEFAULT text-xl"></i>
         </div>
-        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Weather Speeds</h3>
-        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">Wet roads double your braking distance. Ice multiplies it tenfold. Reduce speed by 20–30% in rain and 50%+ on snow or ice. Headlights on in fog.</p>
-        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-navy font-body font-600">
-          <i class="fas fa-circle-info"></i> IIHS Weather Study
+        <h3 class="font-display font-800 uppercase text-white text-xl mb-2 leading-none">Signal Always</h3>
+        <p class="font-body text-slate-light text-sm leading-relaxed flex-1">Signal every lane change and turn at least 3 seconds prior. Consistent signalling reduces side-impact collisions by up to 22%.</p>
+        <div class="mt-5 pt-4 flex items-center gap-2 text-xs text-amber-DEFAULT font-body"
+             style="border-top:1px solid rgba(255,255,255,0.05);">
+          <i class="fas fa-circle-info"></i> NHTSA Research
         </div>
       </div>
 
-
-      <!-- Card 6 -->
-      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
-        <div class="w-14 h-14 rounded-xl bg-orange-DEFAULT/10 flex items-center justify-center mb-5">
-          <i class="fas fa-person-seat text-orange-DEFAULT text-2xl"></i>
+      <!-- Buckle Up -->
+      <div class="reveal rule-card rounded-2xl p-6 flex flex-col"
+           style="background:#13161D; border:1px solid rgba(255,255,255,0.06);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+             style="background:rgba(245,158,11,0.1);">
+          <i class="fas fa-person-seat text-amber-DEFAULT text-xl"></i>
         </div>
-        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Buckle Up</h3>
-        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">Seatbelts reduce fatal injury risk by 45% for front-seat and 60% for rear-seat occupants. Every person in the vehicle — every trip, no exceptions.</p>
-        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-orange-DEFAULT font-body font-600">
+        <h3 class="font-display font-800 uppercase text-white text-xl mb-2 leading-none">Buckle Up</h3>
+        <p class="font-body text-slate-light text-sm leading-relaxed flex-1">Seatbelts cut fatal injury risk by 45% front-seat, 60% rear. Every person, every trip — no negotiation.</p>
+        <div class="mt-5 pt-4 flex items-center gap-2 text-xs text-amber-DEFAULT font-body"
+             style="border-top:1px solid rgba(255,255,255,0.05);">
           <i class="fas fa-circle-info"></i> NHTSA Restraint Data
         </div>
       </div>
 
-      <!-- Card 7 -->
-      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
-        <div class="w-14 h-14 rounded-xl bg-navy/10 flex items-center justify-center mb-5">
-          <i class="fas fa-person-walking text-navy text-2xl"></i>
+      <!-- 10-and-2 Position — NEW -->
+      <div class="reveal rule-card rounded-2xl p-6 flex flex-col"
+           style="background:#13161D; border:1px solid rgba(255,255,255,0.06);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+             style="background:rgba(245,158,11,0.1);">
+          <i class="fas fa-circle-dot text-amber-DEFAULT text-xl"></i>
         </div>
-        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Yield to Peds</h3>
-        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">Pedestrians are the most vulnerable road users. Always yield at crosswalks — even unmarked ones. Slow before intersections, expect the unexpected.</p>
-        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-navy font-body font-600">
+        <h3 class="font-display font-800 uppercase text-white text-xl mb-2 leading-none">10-and-2 Position</h3>
+        <p class="font-body text-slate-light text-sm leading-relaxed flex-1">Keep both hands at the 9 and 3 o'clock positions. Maximises steering control in emergencies and reduces airbag injury risk.</p>
+        <div class="mt-5 pt-4 flex items-center gap-2 text-xs text-amber-DEFAULT font-body"
+             style="border-top:1px solid rgba(255,255,255,0.05);">
+          <i class="fas fa-circle-info"></i> NHTSA Steering Safety
+        </div>
+      </div>
+
+      <!-- Vision Lead Time — NEW -->
+      <div class="reveal rule-card rounded-2xl p-6 flex flex-col"
+           style="background:#13161D; border:1px solid rgba(255,255,255,0.06);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+             style="background:rgba(255,255,255,0.05);">
+          <i class="fas fa-eye text-slate-light text-xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-white text-xl mb-2 leading-none">Vision Lead Time</h3>
+        <p class="font-body text-slate-light text-sm leading-relaxed flex-1">Scan 15 seconds ahead — roughly 250 m at highway speed. Early awareness gives you time to react before a situation becomes a crisis.</p>
+        <div class="mt-5 pt-4 flex items-center gap-2 text-xs text-slate-light font-body"
+             style="border-top:1px solid rgba(255,255,255,0.05);">
+          <i class="fas fa-circle-info"></i> Smith System Driver Safety
+        </div>
+      </div>
+
+      <!-- Blind Spot Check — NEW -->
+      <div class="reveal rule-card rounded-2xl p-6 flex flex-col"
+           style="background:#13161D; border:1px solid rgba(255,255,255,0.06);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+             style="background:rgba(245,158,11,0.1);">
+          <i class="fas fa-rotate text-amber-DEFAULT text-xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-white text-xl mb-2 leading-none">Blind Spot Check</h3>
+        <p class="font-body text-slate-light text-sm leading-relaxed flex-1">Always shoulder-check before changing lanes. Mirrors cover ~85% — the remaining 15% blind zone is where collisions happen.</p>
+        <div class="mt-5 pt-4 flex items-center gap-2 text-xs text-amber-DEFAULT font-body"
+             style="border-top:1px solid rgba(255,255,255,0.05);">
+          <i class="fas fa-circle-info"></i> IIHS Lane Change Data
+        </div>
+      </div>
+
+      <!-- Weather Adaptation — NEW -->
+      <div class="reveal rule-card rounded-2xl p-6 flex flex-col"
+           style="background:#13161D; border:1px solid rgba(255,255,255,0.06);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+             style="background:rgba(255,255,255,0.05);">
+          <i class="fas fa-cloud-bolt text-slate-light text-xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-white text-xl mb-2 leading-none">Weather Adaptation</h3>
+        <p class="font-body text-slate-light text-sm leading-relaxed flex-1">Wet roads double stopping distance; ice multiplies it tenfold. Cut speed 20–30% in rain, 50%+ on ice. Headlights on in fog.</p>
+        <div class="mt-5 pt-4 flex items-center gap-2 text-xs text-slate-light font-body"
+             style="border-top:1px solid rgba(255,255,255,0.05);">
+          <i class="fas fa-circle-info"></i> IIHS Weather Study
+        </div>
+      </div>
+
+      <!-- Yield to Peds -->
+      <div class="reveal rule-card rounded-2xl p-6 flex flex-col"
+           style="background:#13161D; border:1px solid rgba(255,255,255,0.06);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+             style="background:rgba(255,255,255,0.05);">
+          <i class="fas fa-person-walking text-slate-light text-xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-white text-xl mb-2 leading-none">Yield to Peds</h3>
+        <p class="font-body text-slate-light text-sm leading-relaxed flex-1">Pedestrians are the most exposed road users. Yield at all crosswalks — marked or not. Slow at intersections; expect the unexpected.</p>
+        <div class="mt-5 pt-4 flex items-center gap-2 text-xs text-slate-light font-body"
+             style="border-top:1px solid rgba(255,255,255,0.05);">
           <i class="fas fa-circle-info"></i> Vision Zero Framework
         </div>
       </div>
 
+      <!-- Night Driving -->
+      <div class="reveal rule-card rounded-2xl p-6 flex flex-col"
+           style="background:#13161D; border:1px solid rgba(255,255,255,0.06);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+             style="background:rgba(245,158,11,0.1);">
+          <i class="fas fa-moon text-amber-DEFAULT text-xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-white text-xl mb-2 leading-none">Night Driving</h3>
+        <p class="font-body text-slate-light text-sm leading-relaxed flex-1">Use low beams in traffic. Reduce speed 20% at night — your stopping distance can exceed your headlight range. Rest every 2 hours.</p>
+        <div class="mt-5 pt-4 flex items-center gap-2 text-xs text-amber-DEFAULT font-body"
+             style="border-top:1px solid rgba(255,255,255,0.05);">
+          <i class="fas fa-circle-info"></i> NHTSA Nighttime Data
+        </div>
+      </div>
+
 
     </div>
   </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
-     INTERACTIVE TIPS
-════════════════════════════════════════════ -->
-<section class="py-20 md:py-28" style="background:#fff;">
+<!-- ════════════════ QUICK-CHECK TIPS ════════════════ -->
+<section class="py-20 md:py-24" style="background:#13161D; border-top:1px solid rgba(255,255,255,0.04);">
   <div class="max-w-7xl mx-auto px-6 md:px-12">
 
     <div class="reveal text-center mb-14">
-      <span class="inline-block bg-orange-DEFAULT/10 text-orange-DEFAULT font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-4">
+      <span class="inline-block font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-4"
+            style="background:rgba(245,158,11,0.08); color:#f59e0b;">
         Daily Habits
       </span>
-      <h2 class="font-display font-900 uppercase text-navy text-5xl md:text-6xl leading-none accent-underline">
+      <h2 class="font-display font-900 uppercase text-white text-5xl md:text-6xl leading-none accent-underline">
         Quick-Check Tips
       </h2>
     </div>
 
-    <!-- Accordion tips -->
     <div class="max-w-3xl mx-auto space-y-3 reveal">
 
-      <div class="tip-item rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
-        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors" onclick="toggleTip(this)">
-          <span class="flex items-center gap-3 font-display font-700 text-navy text-xl uppercase">
-            <i class="fas fa-mirror text-orange-DEFAULT w-5 text-center"></i>
+      <div class="tip-item rounded-2xl overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left transition-colors"
+                style="background:#1A1E27;"
+                onmouseenter="this.style.background='#1f2435'" onmouseleave="this.style.background='#1A1E27'"
+                onclick="toggleTip(this)">
+          <span class="flex items-center gap-3 font-display font-700 text-white text-xl uppercase">
+            <i class="fas fa-mirror text-amber-DEFAULT w-5 text-center"></i>
             Mirror Check Before Moving
           </span>
           <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
         </button>
-        <div class="tip-panel max-h-0 overflow-hidden transition-all duration-300" style="background:#f8fafc;">
-          <div class="px-6 py-4 font-body text-slate-mid text-sm leading-relaxed border-t border-slate-100">
-            Adjust and check all three mirrors (left, right, rear) every time before pulling out. Check blind spots manually by turning your head — mirrors have a 15% blind zone on each side.
+        <div class="tip-panel" style="background:#13161D; border-top:1px solid rgba(255,255,255,0.05);">
+          <div class="px-6 py-4 font-body text-slate-light text-sm leading-relaxed">
+            Adjust all three mirrors before every trip. Turn your head to physically check blind spots — mirrors miss a 15% zone on each side.
           </div>
         </div>
       </div>
 
-      <div class="tip-item rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
-        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors" onclick="toggleTip(this)">
-          <span class="flex items-center gap-3 font-display font-700 text-navy text-xl uppercase">
-            <i class="fas fa-moon text-orange-DEFAULT w-5 text-center"></i>
-            Night Driving Essentials
-          </span>
-          <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
-        </button>
-        <div class="tip-panel max-h-0 overflow-hidden transition-all duration-300" style="background:#f8fafc;">
-          <div class="px-6 py-4 font-body text-slate-mid text-sm leading-relaxed border-t border-slate-100">
-            Use low beams in traffic. Never flash high beams at oncoming traffic. Reduce speed by 20% at night — your reaction distance often exceeds your headlight range. Take breaks every 2 hours to combat fatigue.
-          </div>
-        </div>
-      </div>
-
-      <div class="tip-item rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
-        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors" onclick="toggleTip(this)">
-          <span class="flex items-center gap-3 font-display font-700 text-navy text-xl uppercase">
-            <i class="fas fa-child text-orange-DEFAULT w-5 text-center"></i>
+      <div class="tip-item rounded-2xl overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left transition-colors"
+                style="background:#1A1E27;"
+                onmouseenter="this.style.background='#1f2435'" onmouseleave="this.style.background='#1A1E27'"
+                onclick="toggleTip(this)">
+          <span class="flex items-center gap-3 font-display font-700 text-white text-xl uppercase">
+            <i class="fas fa-child text-amber-DEFAULT w-5 text-center"></i>
             School Zone Protocol
           </span>
           <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
         </button>
-        <div class="tip-panel max-h-0 overflow-hidden transition-all duration-300" style="background:#f8fafc;">
-          <div class="px-6 py-4 font-body text-slate-mid text-sm leading-relaxed border-t border-slate-100">
-            Always slow to the posted school zone speed — typically 25–40 km/h. Never pass a stopped school bus with flashing lights. Anticipate children moving unpredictably between vehicles.
+        <div class="tip-panel" style="background:#13161D; border-top:1px solid rgba(255,255,255,0.05);">
+          <div class="px-6 py-4 font-body text-slate-light text-sm leading-relaxed">
+            Drop to the posted school zone speed — typically 25–40 km/h. Never pass a stopped school bus with active lights. Children move unpredictably between vehicles.
           </div>
         </div>
       </div>
 
-      <div class="tip-item rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
-        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors" onclick="toggleTip(this)">
-          <span class="flex items-center gap-3 font-display font-700 text-navy text-xl uppercase">
-            <i class="fas fa-truck-medical text-orange-DEFAULT w-5 text-center"></i>
+      <div class="tip-item rounded-2xl overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left transition-colors"
+                style="background:#1A1E27;"
+                onmouseenter="this.style.background='#1f2435'" onmouseleave="this.style.background='#1A1E27'"
+                onclick="toggleTip(this)">
+          <span class="flex items-center gap-3 font-display font-700 text-white text-xl uppercase">
+            <i class="fas fa-truck-medical text-amber-DEFAULT w-5 text-center"></i>
             Emergency Vehicle Response
           </span>
           <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
         </button>
-        <div class="tip-panel max-h-0 overflow-hidden transition-all duration-300" style="background:#f8fafc;">
-          <div class="px-6 py-4 font-body text-slate-mid text-sm leading-relaxed border-t border-slate-100">
-            When you hear sirens — pull to the right and stop. Do not block intersections. Do not brake suddenly; signal and move methodically. Wait until the emergency vehicle passes fully before re-entering traffic.
+        <div class="tip-panel" style="background:#13161D; border-top:1px solid rgba(255,255,255,0.05);">
+          <div class="px-6 py-4 font-body text-slate-light text-sm leading-relaxed">
+            On sirens: signal, pull right, stop. Do not block intersections. Do not brake suddenly. Wait until the vehicle fully clears before re-entering traffic.
           </div>
         </div>
       </div>
 
-      <div class="tip-item rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
-        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors" onclick="toggleTip(this)">
-          <span class="flex items-center gap-3 font-display font-700 text-navy text-xl uppercase">
-            <i class="fas fa-brain text-orange-DEFAULT w-5 text-center"></i>
+      <div class="tip-item rounded-2xl overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left transition-colors"
+                style="background:#1A1E27;"
+                onmouseenter="this.style.background='#1f2435'" onmouseleave="this.style.background='#1A1E27'"
+                onclick="toggleTip(this)">
+          <span class="flex items-center gap-3 font-display font-700 text-white text-xl uppercase">
+            <i class="fas fa-brain text-amber-DEFAULT w-5 text-center"></i>
             Fatigue Warning Signs
           </span>
           <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
         </button>
-        <div class="tip-panel max-h-0 overflow-hidden transition-all duration-300" style="background:#f8fafc;">
-          <div class="px-6 py-4 font-body text-slate-mid text-sm leading-relaxed border-t border-slate-100">
-            Heavy eyelids, repeated yawning, drifting lanes, and missing exits are red-flag signs. Pull over at the next safe stop. A 20-minute nap restores alertness better than any caffeinated drink.
+        <div class="tip-panel" style="background:#13161D; border-top:1px solid rgba(255,255,255,0.05);">
+          <div class="px-6 py-4 font-body text-slate-light text-sm leading-relaxed">
+            Heavy eyelids, repeated yawning, drifting lanes, missing exits. Pull over. A 20-minute nap outperforms caffeine for restoring alertness.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-item rounded-2xl overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left transition-colors"
+                style="background:#1A1E27;"
+                onmouseenter="this.style.background='#1f2435'" onmouseleave="this.style.background='#1A1E27'"
+                onclick="toggleTip(this)">
+          <span class="flex items-center gap-3 font-display font-700 text-white text-xl uppercase">
+            <i class="fas fa-moon text-amber-DEFAULT w-5 text-center"></i>
+            Night Driving Essentials
+          </span>
+          <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
+        </button>
+        <div class="tip-panel" style="background:#13161D; border-top:1px solid rgba(255,255,255,0.05);">
+          <div class="px-6 py-4 font-body text-slate-light text-sm leading-relaxed">
+            Low beams in traffic. Reduce speed 20% — stopping distance can exceed headlight range. Never flash high beams at oncoming drivers. Rest every 2 hours.
           </div>
         </div>
       </div>
@@ -609,60 +698,59 @@
 </section>
 
 
-<!-- ════════════════════════════════════════════
-     TKE COMMITMENT
-════════════════════════════════════════════ -->
-<section id="commitment" class="commitment-bg py-20 md:py-28 relative overflow-hidden">
+<!-- ════════════════ TKE MISSION ════════════════ -->
+<section id="mission" class="mission-bg py-20 md:py-28 relative overflow-hidden">
 
-  <!-- Decorative elements -->
-  <div class="absolute inset-0 opacity-5 pointer-events-none"
-       style="background-image:repeating-linear-gradient(45deg,#F26522 0,#F26522 1px,transparent 0,transparent 50%); background-size:24px 24px;"></div>
-  <div class="absolute right-0 top-0 w-96 h-96 rounded-full opacity-5"
-       style="background:radial-gradient(circle,#F26522,transparent); transform:translate(40%,-40%);"></div>
+  <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
+       style="background-image:repeating-linear-gradient(45deg,#f59e0b 0,#f59e0b 1px,transparent 0,transparent 50%); background-size:22px 22px;"></div>
+  <div class="absolute right-0 top-0 w-80 h-80 rounded-full pointer-events-none"
+       style="background:radial-gradient(circle,rgba(245,158,11,0.05),transparent); transform:translate(40%,-40%);"></div>
 
   <div class="relative max-w-7xl mx-auto px-6 md:px-12">
 
     <div class="grid md:grid-cols-2 gap-16 items-center">
 
-      <!-- Left -->
       <div class="reveal">
-        <span class="inline-block bg-orange-DEFAULT/20 text-orange-light font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-6">
+        <span class="inline-block font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-6"
+              style="background:rgba(245,158,11,0.1); color:#f59e0b; border:1px solid rgba(245,158,11,0.2);">
           About TKE
         </span>
         <h2 class="font-display font-900 uppercase text-white text-5xl md:text-6xl leading-none mb-6">
           TKE's Road<br/>
-          <span class="text-orange-DEFAULT">Safety</span><br/>
-          Commitment.
+          <span style="color:#f59e0b;">Safety</span><br/>
+          Mission.
         </h2>
         <p class="font-body text-slate-light text-base leading-relaxed mb-5">
-          TKE believes that <strong class="text-white">every journey should end safely at home</strong>. We champion a culture of road responsibility.
+          TKE believes <strong class="text-white">every journey should end at home</strong>. We promote road responsibility through education, advocacy, and community engagement.
         </p>
         <p class="font-body text-slate-light text-base leading-relaxed mb-8">
-           <em class="text-orange-DEFAULT">DriveSafeToGetHome</em> We all deserve to return home safely.
+          <em style="color:#f59e0b;">DriveSafeToGetHome</em> exists to close the gap between knowing the rules and living them. Grounded content. Real outcomes.
         </p>
-
-        <div class="flex flex-wrap gap-4">
-          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-5 py-3">
-            <i class="fas fa-globe text-orange-DEFAULT text-lg"></i>
-            <span class="font-body text-white text-sm font-600">Save other's </span>
+        <div class="flex flex-wrap gap-3">
+          <div class="flex items-center gap-3 rounded-xl px-5 py-3"
+               style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+            <i class="fas fa-globe" style="color:#f59e0b;"></i>
+            <span class="font-body text-white text-sm">Safer earth</span>
           </div>
-          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-5 py-3">
-            <i class="fas fa-graduation-cap text-orange-DEFAULT text-lg"></i>
-            <span class="font-body text-white text-sm font-600">Commitment</span>
+          <div class="flex items-center gap-3 rounded-xl px-5 py-3"
+               style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+            <i class="fas fa-graduation-cap" style="color:#f59e0b;"></i>
+            <span class="font-body text-white text-sm">Safer schools</span>
           </div>
-          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-5 py-3">
-            <i class="fas fa-users text-orange-DEFAULT text-lg"></i>
-            <span class="font-body text-white text-sm font-600">Safer Roads</span>
+          <div class="flex items-center gap-3 rounded-xl px-5 py-3"
+               style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+            <i class="fas fa-users" style="color:#f59e0b;"></i>
+            <span class="font-body text-white text-sm">Save Lives</span>
           </div>
         </div>
       </div>
 
-      <!-- Right – Pledge card -->
       <div class="reveal">
-        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur">
+        <div class="rounded-3xl p-8" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);">
           <div class="flex items-center gap-4 mb-6">
-            <div class="w-14 h-14 rounded-xl bg-orange-DEFAULT flex items-center justify-center flex-shrink-0 shadow-lg">
-              <span class="font-display font-900 text-white text-xl">TKE</span>
+            <div class="rounded-xl overflow-hidden flex-shrink-0 p-2"
+                 style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08);">
+              <img src="data:image/jpeg;base64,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" alt="TKE Logo" style="height:36px; width:auto; object-fit:contain;" />
             </div>
             <div>
               <p class="font-display font-800 text-white text-2xl uppercase leading-none">Sign the Pledge</p>
@@ -672,107 +760,121 @@
 
           <ul class="space-y-3 mb-8">
             <li class="flex items-start gap-3 font-body text-slate-light text-sm">
-              <i class="fas fa-circle-check text-orange-DEFAULT mt-0.5 flex-shrink-0"></i>
-              I will maintain a minimum 3-second following gap.
+              <i class="fas fa-circle-check mt-0.5 flex-shrink-0" style="color:#f59e0b;"></i>
+              I will maintain a minimum 3-second following gap at all times.
             </li>
             <li class="flex items-start gap-3 font-body text-slate-light text-sm">
-              <i class="fas fa-circle-check text-orange-DEFAULT mt-0.5 flex-shrink-0"></i>
+              <i class="fas fa-circle-check mt-0.5 flex-shrink-0" style="color:#f59e0b;"></i>
               I will never use my phone while driving.
             </li>
             <li class="flex items-start gap-3 font-body text-slate-light text-sm">
-              <i class="fas fa-circle-check text-orange-DEFAULT mt-0.5 flex-shrink-0"></i>
-              I will always buckle up and require passengers to do the same.
+              <i class="fas fa-circle-check mt-0.5 flex-shrink-0" style="color:#f59e0b;"></i>
+              I will buckle up and require every passenger to do the same.
             </li>
             <li class="flex items-start gap-3 font-body text-slate-light text-sm">
-              <i class="fas fa-circle-check text-orange-DEFAULT mt-0.5 flex-shrink-0"></i>
-              I will share road safety knowledge with those I care about.
+              <i class="fas fa-circle-check mt-0.5 flex-shrink-0" style="color:#f59e0b;"></i>
+              I will share road safety with everyone I drive with.
             </li>
           </ul>
 
           <div class="space-y-3">
             <input type="text" placeholder="Your Name"
-                   class="w-full bg-white/10 border border-white/20 text-white placeholder-slate-light rounded-xl px-4 py-3 font-body text-sm focus:outline-none focus:border-orange-DEFAULT transition-colors" />
+                   class="w-full text-white rounded-xl px-4 py-3 font-body text-sm focus:outline-none transition-all"
+                   style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);"
+                   onfocus="this.style.borderColor='rgba(245,158,11,0.45)'; this.style.background='rgba(255,255,255,0.08)'"
+                   onblur="this.style.borderColor='rgba(255,255,255,0.1)'; this.style.background='rgba(255,255,255,0.06)'" />
             <button onclick="submitPledge()"
-                    class="w-full bg-orange-DEFAULT text-white font-display font-700 uppercase tracking-wider py-3.5 rounded-xl hover:bg-orange-light transition-colors shadow-lg flex items-center justify-center gap-2 text-base">
+                    id="pledge-btn"
+                    class="w-full font-display font-700 uppercase tracking-wider py-3.5 rounded-xl transition-colors shadow-lg flex items-center justify-center gap-2 text-base"
+                    style="background:#f59e0b; color:#0D0F14;"
+                    onmouseenter="if(!this.dataset.signed) this.style.background='#fbbf24'"
+                    onmouseleave="if(!this.dataset.signed) this.style.background='#f59e0b'">
               <i class="fas fa-handshake"></i>
               <span>I Take This Pledge</span>
             </button>
           </div>
-
           <p id="pledge-msg" class="mt-3 text-center font-body text-sm h-5"></p>
         </div>
       </div>
 
     </div>
 
-
   </div>
 </section>
 
 
-<!-- ════════════════════════════════════════════
-     FOOTER
-════════════════════════════════════════════ -->
-<footer style="background:#060f1f;">
-  <div class="max-w-7xl mx-auto px-6 md:px-12 py-16">
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer style="background:#060810; border-top:1px solid rgba(255,255,255,0.04);">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-14">
 
-    <div class="grid md:grid-cols-3 gap-12 mb-12">
+    <div class="grid md:grid-cols-3 gap-12 mb-10">
 
-      <!-- Brand -->
       <div>
         <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-lg bg-orange-DEFAULT flex items-center justify-center">
-            <span class="font-display font-900 text-white text-sm">TKE</span>
+          <div class="rounded-lg overflow-hidden flex-shrink-0 p-1.5"
+               style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.07);">
+            <img src="data:image/jpeg;base64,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" alt="TKE Logo" class="tke-logo-footer" />
           </div>
           <div>
             <p class="font-display font-800 text-white text-lg leading-none">DriveSafeToGetHome</p>
+            <p class="font-display text-xs uppercase tracking-widest" style="color:#f59e0b;">A TKE Initiative</p>
           </div>
         </div>
         <p class="font-body text-slate-light text-sm leading-relaxed max-w-xs">
-          People tend to drive more carefully when they feel watched, just putting up signs that say “You are being monitored” can actually reduce speeding, even if no cameras are there
+          People drive more carefully when they feel accountable.
         </p>
-        <div class="flex gap-3 mt-6">
-          <a href="https://x.com/TKE_Global" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-orange-DEFAULT hover:text-orange-DEFAULT text-slate-light transition-colors">
+        <div class="flex gap-3 mt-5">
+          <a href="https://x.com/TKE_Global"
+             class="w-9 h-9 rounded-full flex items-center justify-center text-slate-light transition-all"
+             style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);"
+             onmouseenter="this.style.borderColor='rgba(245,158,11,0.4)'; this.style.color='#f59e0b';"
+             onmouseleave="this.style.borderColor='rgba(255,255,255,0.07)'; this.style.color='';">
             <i class="fab fa-twitter text-sm"></i>
           </a>
-          </a>
-          <a href="https://www.linkedin.com/company/tke-global" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-orange-DEFAULT hover:text-orange-DEFAULT text-slate-light transition-colors">
+          <a href="https://www.linkedin.com/company/tke-global" target="_blank" rel="noopener"
+             class="w-9 h-9 rounded-full flex items-center justify-center text-slate-light transition-all"
+             style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);"
+             onmouseenter="this.style.borderColor='rgba(245,158,11,0.4)'; this.style.color='#f59e0b';"
+             onmouseleave="this.style.borderColor='rgba(255,255,255,0.07)'; this.style.color='';">
             <i class="fab fa-linkedin-in text-sm"></i>
           </a>
-          <a href="https://www.facebook.com/TKE.Global" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-orange-DEFAULT hover:text-orange-DEFAULT text-slate-light transition-colors">
+          <a href="https://www.facebook.com/TKE.Global" target="_blank" rel="noopener"
+             class="w-9 h-9 rounded-full flex items-center justify-center text-slate-light transition-all"
+             style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);"
+             onmouseenter="this.style.borderColor='rgba(245,158,11,0.4)'; this.style.color='#f59e0b';"
+             onmouseleave="this.style.borderColor='rgba(255,255,255,0.07)'; this.style.color='';">
             <i class="fab fa-facebook-f text-sm"></i>
           </a>
         </div>
       </div>
 
-      <!-- Quick Links -->
       <div>
-        <p class="font-display font-700 uppercase text-white tracking-widest text-sm mb-5">Quick Links</p>
+        <p class="font-display font-700 uppercase text-white tracking-widest text-sm mb-5">Navigation</p>
         <ul class="space-y-2">
-          <li><a href="#three-second" class="font-body text-slate-light text-sm hover:text-orange-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-orange-DEFAULT/50"></i> The 3-Second Rule</a></li>
-          <li><a href="#global-rules" class="font-body text-slate-light text-sm hover:text-orange-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-orange-DEFAULT/50"></i> Global Safety Rules</a></li>
+          <li><a href="#home"         class="font-body text-slate-light text-sm hover:text-amber-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:rgba(245,158,11,0.35);"></i> Home</a></li>
+          <li><a href="#three-second" class="font-body text-slate-light text-sm hover:text-amber-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:rgba(245,158,11,0.35);"></i> The 3s Rule</a></li>
+          <li><a href="#global-rules" class="font-body text-slate-light text-sm hover:text-amber-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:rgba(245,158,11,0.35);"></i> Global Rules</a></li>
         </ul>
       </div>
 
-      <!-- Resources -->
       <div>
         <p class="font-display font-700 uppercase text-white tracking-widest text-sm mb-5">Resources</p>
         <ul class="space-y-2">
-          <li><a href="https://www.who.int/health-topics/road-safety#tab=tab_1" target="_blank" rel="noopener" class="font-body text-slate-light text-sm hover:text-orange-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-external-link text-xs text-orange-DEFAULT/50"></i> WHO Road Safety</a></li>
-          <li><a href="https://u.ae/en/information-and-services/justice-safety-and-the-law/road-safety/new-traffic-laws-and-fines" target="_blank" rel="noopener" class="font-body text-slate-light text-sm hover:text-orange-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-external-link text-xs text-orange-DEFAULT/50"></i>UAE Gov</a></li>
-          <li><a href="https://www.iihs.org" target="_blank" rel="noopener" class="font-body text-slate-light text-sm hover:text-orange-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-external-link text-xs text-orange-DEFAULT/50"></i> IIHS Research</a></li>
+          <li><a href="https://www.who.int/health-topics/road-safety" target="_blank" rel="noopener" class="font-body text-slate-light text-sm hover:text-amber-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-external-link text-xs" style="color:rgba(245,158,11,0.35);"></i> WHO Road Safety</a></li>
+          <li><a href="https://u.ae/en/information-and-services/justice-safety-and-the-law/road-safety" target="_blank" rel="noopener" class="font-body text-slate-light text-sm hover:text-amber-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-external-link text-xs" style="color:rgba(245,158,11,0.35);"></i> UAE Traffic Laws</a></li>
+          <li><a href="https://www.iihs.org" target="_blank" rel="noopener" class="font-body text-slate-light text-sm hover:text-amber-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-external-link text-xs" style="color:rgba(245,158,11,0.35);"></i> IIHS Research</a></li>
+          <li><a href="https://www.nhtsa.gov" target="_blank" rel="noopener" class="font-body text-slate-light text-sm hover:text-amber-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-external-link text-xs" style="color:rgba(245,158,11,0.35);"></i> NHTSA (US)</a></li>
         </ul>
       </div>
 
     </div>
 
-    <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p class="font-body text-slate-light text-xs">
-        DriveSafeToGetHome.
-      </p>
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
+         style="border-top:1px solid rgba(255,255,255,0.05);">
+      <p class="font-body text-slate-light text-xs">© 2026 TKE · DriveSafeToGetHome</p>
       <p class="font-body text-slate-light text-xs flex items-center gap-1.5">
-        <i class="fas fa-heart text-orange-DEFAULT text-xs"></i>
-        Drive Safe and Get Home!
+        <i class="fas fa-heart text-xs" style="color:#f59e0b;"></i>
+        Drive safe — and get home.
       </p>
     </div>
 
@@ -780,12 +882,10 @@
 </footer>
 
 
-<!-- ════════════════════════════════════════════
-     JAVASCRIPT
-════════════════════════════════════════════ -->
+<!-- ════════════════ JAVASCRIPT ════════════════ -->
 <script>
   /* ── Mobile menu ── */
-  const menuBtn  = document.getElementById('menu-btn');
+  const menuBtn    = document.getElementById('menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const menuIcon   = document.getElementById('menu-icon');
 
@@ -809,24 +909,22 @@
     if (timerRunning) return;
     timerRunning = true;
 
-    const ring   = document.getElementById('timer-ring');
-    const count  = document.getElementById('timer-count');
-    const btn    = document.getElementById('timer-btn');
-    const icon   = document.getElementById('timer-icon');
-    const label  = document.getElementById('timer-label');
-    const msg    = document.getElementById('timer-msg');
+    const ring  = document.getElementById('timer-ring');
+    const count = document.getElementById('timer-count');
+    const btn   = document.getElementById('timer-btn');
+    const icon  = document.getElementById('timer-icon');
+    const label = document.getElementById('timer-label');
+    const msg   = document.getElementById('timer-msg');
 
-    // Reset
     ring.style.transition = 'none';
     ring.style.strokeDashoffset = '283';
     count.textContent = '3';
     msg.textContent = '';
     btn.disabled = true;
-    btn.classList.add('opacity-60');
+    btn.style.opacity = '0.55';
     icon.className = 'fas fa-spinner fa-spin';
     label.textContent = 'Counting…';
 
-    // Force reflow then animate
     void ring.getBoundingClientRect();
     ring.style.transition = 'stroke-dashoffset 3s linear';
     ring.style.strokeDashoffset = '0';
@@ -841,10 +939,10 @@
         clearInterval(timerInterval);
         timerRunning = false;
         btn.disabled = false;
-        btn.classList.remove('opacity-60');
+        btn.style.opacity = '1';
         icon.className = 'fas fa-redo';
         label.textContent = 'Try Again';
-        msg.innerHTML = '<span class="text-green-500 font-600">✓ Safe gap maintained — well done!</span>';
+        msg.innerHTML = '<span style="color:#4ade80;">✓ Safe gap maintained.</span>';
         ring.style.strokeDashoffset = '0';
       }
     }, 1000);
@@ -856,7 +954,6 @@
     const icon   = btn.querySelector('.fa-chevron-down');
     const isOpen = panel.style.maxHeight && panel.style.maxHeight !== '0px';
 
-    // Close all
     document.querySelectorAll('.tip-panel').forEach(p => { p.style.maxHeight = '0px'; });
     document.querySelectorAll('.tip-btn .fa-chevron-down').forEach(i => { i.style.transform = 'rotate(0deg)'; });
 
@@ -868,19 +965,21 @@
 
   /* ── Pledge ── */
   function submitPledge() {
-    const input = document.querySelector('#commitment input');
+    const input = document.querySelector('#mission input');
     const msg   = document.getElementById('pledge-msg');
+    const btn   = document.getElementById('pledge-btn');
     const name  = input.value.trim();
     if (!name) {
-      msg.innerHTML = '<span class="text-orange-400">Please enter your name to sign the pledge.</span>';
+      msg.innerHTML = '<span style="color:#f59e0b;">Enter your name to sign.</span>';
       return;
     }
-    msg.innerHTML = `<span class="text-green-400">🎉 Thank you, ${name}! Your pledge has been recorded.</span>`;
+    msg.innerHTML = '<span style="color:#4ade80;">✓ Pledge signed, ' + name + '. Drive safe.</span>';
     input.value = '';
     input.disabled = true;
-    document.querySelector('#commitment button').textContent = '✓ Pledge Signed!';
-    document.querySelector('#commitment button').classList.add('bg-green-500');
-    document.querySelector('#commitment button').classList.remove('bg-orange-DEFAULT');
+    btn.dataset.signed = '1';
+    btn.innerHTML = '<i class="fas fa-check"></i> <span>Pledge Signed</span>';
+    btn.style.background = '#4ade80';
+    btn.style.color = '#0D0F14';
   }
 
   /* ── Scroll reveal ── */
@@ -891,18 +990,16 @@
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08 });
 
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-  /* ── Navbar background change on scroll ── */
+  /* ── Navbar on scroll ── */
   window.addEventListener('scroll', () => {
     const nav = document.querySelector('nav');
-    if (window.scrollY > 60) {
-      nav.style.background = 'rgba(11,30,63,0.98)';
-    } else {
-      nav.style.background = 'rgba(11,30,63,0.92)';
-    }
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(13,15,20,0.98)'
+      : 'rgba(13,15,20,0.94)';
   });
 </script>
 </body>
