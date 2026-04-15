@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveSafeToGetHome — A TKE Initiative</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:   { DEFAULT: '#0B1E3F', 800: '#0d2347', 700: '#112c59', 600: '#15376d' },
+            slate:  { hero: '#1C2B45', mid: '#2E3D55', light: '#8FA0B8' },
+            orange: { DEFAULT: '#F26522', light: '#FF8040', dark: '#C04F10' },
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            body:    ['"DM Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #f4f6f9; }
+
+    /* ── Diagonal accent stripe ── */
+    .hero-diagonal::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: #f4f6f9;
+      clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* ── Orange underline on headings ── */
+    .accent-underline {
+      display: inline-block;
+      position: relative;
+    }
+    .accent-underline::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 60px; height: 4px;
+      background: #F26522;
+      border-radius: 2px;
+    }
+
+    /* ── Navbar glass ── */
+    .navbar-glass {
+      backdrop-filter: blur(12px);
+      background: rgba(11,30,63,0.92);
+      border-bottom: 1px solid rgba(242,101,34,0.18);
+    }
+
+    /* ── Card hover ── */
+    .rule-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .rule-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(11,30,63,0.18);
+    }
+
+    /* ── Timer ring ── */
+    @keyframes dashAnim {
+      from { stroke-dashoffset: 283; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .ring-animate {
+      stroke-dasharray: 283;
+      stroke-dashoffset: 283;
+      transition: none;
+    }
+    .ring-animate.running {
+      animation: dashAnim 3s linear forwards;
+    }
+
+    /* ── Fade-in on scroll ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Hero text pop ── */
+    @keyframes heroIn {
+      from { opacity:0; transform: translateY(24px); }
+      to   { opacity:1; transform: none; }
+    }
+    .hero-line { animation: heroIn 0.8s ease both; }
+    .hero-line:nth-child(1) { animation-delay: 0.1s; }
+    .hero-line:nth-child(2) { animation-delay: 0.3s; }
+    .hero-line:nth-child(3) { animation-delay: 0.5s; }
+    .hero-line:nth-child(4) { animation-delay: 0.7s; }
+
+    /* ── Mobile menu ── */
+    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* ── Stat pulse ── */
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(242,101,34,0.4); }
+      70%  { box-shadow: 0 0 0 14px rgba(242,101,34,0); }
+      100% { box-shadow: 0 0 0 0 rgba(242,101,34,0); }
+    }
+    .stat-pulse { animation: pulse-ring 2.5s infinite; }
+
+    /* ── Noise overlay ── */
+    .hero-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* ── Orange diagonal block ── */
+    .orange-slant {
+      background: #F26522;
+      clip-path: polygon(0 0, 100% 8%, 100% 100%, 0 92%);
+    }
+
+    /* ── Roadline animation ── */
+    @keyframes roadScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .road-lines { animation: roadScroll 6s linear infinite; }
+
+    /* ── Commitment gradient ── */
+    .commitment-bg {
+      background: linear-gradient(135deg, #0B1E3F 0%, #1C2B45 50%, #0d2347 100%);
+    }
+  </style>
+</head>
+<body class="text-navy">
+
+<!-- ════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav class="navbar-glass fixed top-0 left-0 right-0 z-50 py-3 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <!-- TKE SVG Logo Badge -->
+      <div class="w-10 h-10 rounded-lg bg-orange-DEFAULT flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform stat-pulse">
+        <span class="font-display font-900 text-white text-sm tracking-wider leading-none">TKE</span>
+      </div>
+      <div class="leading-tight">
+        <p class="font-display font-800 text-white text-lg tracking-wide leading-none">DriveSafe</p>
+        <p class="text-orange-DEFAULT font-display font-600 text-xs tracking-widest uppercase">To Get Home</p>
+      </div>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-8 font-body font-500 text-sm text-slate-light">
+      <li><a href="#three-second" class="hover:text-orange-DEFAULT transition-colors">3-Second Rule</a></li>
+      <li><a href="#global-rules" class="hover:text-orange-DEFAULT transition-colors">Safety Rules</a></li>
+      <li><a href="#commitment" class="hover:text-orange-DEFAULT transition-colors">TKE Commitment</a></li>
+    </ul>
+
+    <!-- Hamburger -->
+    <button id="menu-btn" class="md:hidden text-white focus:outline-none" aria-label="Toggle menu">
+      <i id="menu-icon" class="fas fa-bars text-xl"></i>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu">
+    <ul class="flex flex-col gap-1 px-4 py-4 font-body text-slate-light text-sm border-t border-white/10 mt-3">
+      <li><a href="#three-second" class="block py-2 hover:text-orange-DEFAULT" onclick="closeMobile()">3-Second Rule</a></li>
+      <li><a href="#global-rules" class="block py-2 hover:text-orange-DEFAULT" onclick="closeMobile()">Safety Rules</a></li>
+      <li><a href="#commitment" class="block py-2 hover:text-orange-DEFAULT" onclick="closeMobile()">TKE Commitment</a></li>
+      <li class="pt-2"><a href="#commitment" class="block text-center bg-orange-DEFAULT text-white py-2.5 rounded-full font-600" onclick="closeMobile()">Join the Pledge</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="hero-diagonal hero-noise relative overflow-hidden pt-24 pb-28 md:pt-36 md:pb-40"
+         style="background: linear-gradient(135deg,#0B1E3F 0%,#1C2B45 60%,#112c59 100%);">
+
+  <!-- Decorative road lines -->
+  <div class="absolute bottom-16 left-0 right-0 h-12 overflow-hidden opacity-20 pointer-events-none">
+    <div class="road-lines flex gap-16 w-[200%]">
+      <div class="flex gap-16">
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+      </div>
+      <div class="flex gap-16">
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+        <div class="w-24 h-2 bg-white/60 rounded-full self-center"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orange vertical accent bar -->
+  <div class="hidden lg:block absolute top-0 right-40 h-full w-1 bg-gradient-to-b from-orange-DEFAULT/0 via-orange-DEFAULT/50 to-orange-DEFAULT/0"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center">
+
+    <!-- Text -->
+    <div>
+
+      <h1 class="hero-line font-display font-900 uppercase leading-none mb-4" style="color:#fff; font-size:clamp(3.5rem,8vw,6.5rem); line-height:0.92;">
+        Drive Safe<br/>
+        <span style="color:#F26522; -webkit-text-stroke:0 transparent;">To Get</span><br/>
+        Home.
+      </h1>
+
+      <p class="hero-line font-body text-slate-light text-base md:text-lg leading-relaxed max-w-lg mb-8">
+        Increase global road safety by equipping every driver with the knowledge and habits to protect lives — including their own.
+      </p>
+
+      <div class="hero-line flex flex-wrap gap-4">
+        <a href="#three-second"
+           class="inline-flex items-center gap-2 bg-orange-DEFAULT text-white font-display font-700 uppercase tracking-wider px-7 py-3.5 rounded-full hover:bg-orange-light transition-colors shadow-lg text-base">
+          <i class="fas fa-play-circle"></i> Start Learning
+        </a>
+        <a href="#global-rules"
+           class="inline-flex items-center gap-2 border border-white/30 text-white font-display font-600 uppercase tracking-wider px-7 py-3.5 rounded-full hover:border-orange-DEFAULT hover:text-orange-DEFAULT transition-colors text-base">
+          <i class="fas fa-book-open"></i> Safety Rules
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero-line flex gap-8 mt-12 pt-8 border-t border-white/10">
+        <div>
+          <p class="font-display font-900 text-orange-DEFAULT text-3xl leading-none">1.35M</p>
+          <p class="text-slate-light text-xs mt-1 font-body">Road deaths per year globally</p>
+        </div>
+        <div class="w-px bg-white/10"></div>
+        <div>
+          <p class="font-display font-900 text-white text-3xl leading-none">94%</p>
+          <p class="text-slate-light text-xs mt-1 font-body">Caused by human error</p>
+        </div>
+        <div class="w-px bg-white/10"></div>
+        <div>
+          <p class="font-display font-900 text-white text-3xl leading-none">3s</p>
+          <p class="text-slate-light text-xs mt-1 font-body">Gap that saves your life</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero visual card -->
+    <div class="hidden md:flex justify-center items-center">
+      <div class="relative">
+        <!-- Big circle backdrop -->
+        <div class="w-80 h-80 rounded-full border-2 border-orange-DEFAULT/20 flex items-center justify-center"
+             style="background:rgba(242,101,34,0.05);">
+          <div class="w-64 h-64 rounded-full border border-orange-DEFAULT/30 flex items-center justify-center"
+               style="background:rgba(242,101,34,0.08);">
+            <div class="text-center">
+              <i class="fas fa-car text-orange-DEFAULT text-7xl mb-4 drop-shadow-lg"></i>
+              <p class="font-display font-800 text-white text-5xl uppercase leading-none">Safe</p>
+              <p class="font-display font-600 text-orange-DEFAULT text-2xl uppercase tracking-widest">Always</p>
+            </div>
+          </div>
+        </div>
+        <!-- Floating badges -->
+        <div class="absolute -top-4 -right-6 bg-navy-800 border border-orange-DEFAULT/40 rounded-xl px-4 py-2.5 shadow-xl">
+          <p class="font-display font-700 text-orange-DEFAULT text-2xl leading-none">3s</p>
+          <p class="text-slate-light text-xs font-body">Following Gap</p>
+        </div>
+        <div class="absolute -bottom-4 -left-8 bg-navy-800 border border-white/10 rounded-xl px-4 py-2.5 shadow-xl">
+          <div class="flex items-center gap-2">
+            <i class="fas fa-check-circle text-green-400 text-sm"></i>
+            <p class="text-white text-xs font-body font-600">Eyes on Road</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     3-SECOND RULE
+════════════════════════════════════════════ -->
+<section id="three-second" class="py-20 md:py-28 bg-f4f6f9" style="background:#f4f6f9;">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+    <!-- Header -->
+    <div class="reveal text-center mb-16">
+      <span class="inline-block bg-orange-DEFAULT/10 text-orange-DEFAULT font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-4">
+        Core Principle
+      </span>
+      <h2 class="font-display font-900 uppercase text-navy text-5xl md:text-6xl leading-none mb-4 accent-underline">
+        The 3-Second Rule
+      </h2>
+      <p class="font-body text-slate-mid text-base md:text-lg max-w-2xl mx-auto mt-6">
+        Always maintain a <strong class="text-orange-DEFAULT">3-second following gap</strong> between your vehicle and the car ahead — the single most effective habit to prevent rear-end collisions.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- Interactive Timer -->
+      <div class="reveal flex flex-col items-center">
+        <div class="relative w-56 h-56 mb-6">
+          <!-- Track circle -->
+          <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="#e2e8f0" stroke-width="6"/>
+            <circle id="timer-ring" cx="50" cy="50" r="45" fill="none"
+                    stroke="#F26522" stroke-width="6" stroke-linecap="round"
+                    class="ring-animate"
+                    style="stroke-dasharray:283;stroke-dashoffset:283;"/>
+          </svg>
+          <!-- Inner display -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="timer-count" class="font-display font-900 text-navy text-7xl leading-none">3</span>
+            <span class="font-body text-slate-light text-sm">seconds</span>
+          </div>
+        </div>
+
+        <button id="timer-btn" onclick="startTimer()"
+                class="inline-flex items-center gap-2 bg-orange-DEFAULT text-white font-display font-700 uppercase tracking-wider px-8 py-3.5 rounded-full hover:bg-orange-light transition-colors shadow-lg text-base">
+          <i id="timer-icon" class="fas fa-play"></i>
+          <span id="timer-label">Start Simulation</span>
+        </button>
+        <p id="timer-msg" class="mt-4 font-body text-slate-mid text-sm text-center max-w-xs h-5"></p>
+      </div>
+
+      <!-- Steps breakdown -->
+      <div class="reveal space-y-5">
+        <div class="flex gap-4 items-start p-5 bg-white rounded-2xl shadow-sm border-l-4 border-orange-DEFAULT rule-card">
+          <div class="w-10 h-10 rounded-full bg-orange-DEFAULT/10 flex items-center justify-center flex-shrink-0">
+            <span class="font-display font-900 text-orange-DEFAULT text-xl">1</span>
+          </div>
+          <div>
+            <h3 class="font-display font-700 text-navy text-xl uppercase mb-1">Pick a Fixed Object</h3>
+            <p class="font-body text-slate-mid text-sm leading-relaxed">Watch the vehicle ahead pass a stationary reference — a road sign, bridge pillar, or tree.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start p-5 bg-white rounded-2xl shadow-sm border-l-4 border-navy rule-card">
+          <div class="w-10 h-10 rounded-full bg-navy/10 flex items-center justify-center flex-shrink-0">
+            <span class="font-display font-900 text-navy text-xl">2</span>
+          </div>
+          <div>
+            <h3 class="font-display font-700 text-navy text-xl uppercase mb-1">Count Three Seconds</h3>
+            <p class="font-body text-slate-mid text-sm leading-relaxed">Say "one-thousand-one, one-thousand-two, one-thousand-three." Your car should reach that point on count three — no sooner.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start p-5 bg-white rounded-2xl shadow-sm border-l-4 border-green-500 rule-card">
+          <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0">
+            <span class="font-display font-900 text-green-600 text-xl">3</span>
+          </div>
+          <div>
+            <h3 class="font-display font-700 text-navy text-xl uppercase mb-1">Adjust Your Speed</h3>
+            <p class="font-body text-slate-mid text-sm leading-relaxed">If you arrive early, ease off the accelerator. In rain, fog, or darkness — double it to <strong class="text-orange-DEFAULT">6 seconds</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Condition banner -->
+        <div class="p-4 rounded-2xl flex items-center gap-4"
+             style="background:linear-gradient(135deg,#0B1E3F,#1C2B45); border:1px solid rgba(242,101,34,0.25);">
+          <i class="fas fa-cloud-rain text-orange-DEFAULT text-2xl flex-shrink-0"></i>
+          <p class="font-body text-slate-light text-sm leading-relaxed">
+            In <strong class="text-white">adverse conditions</strong> (rain, ice, fog, night) always extend to a 
+            <strong class="text-orange-DEFAULT">6-second gap</strong> minimum.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     ORANGE DIVIDER
+════════════════════════════════════════════ -->
+<div class="orange-slant py-10 md:py-14">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
+    <p class="font-display font-900 uppercase text-white text-3xl md:text-4xl leading-tight tracking-wide">
+      Every second of distance = a lifetime saved.
+    </p>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     GLOBAL SAFETY RULES
+════════════════════════════════════════════ -->
+<section id="global-rules" class="py-20 md:py-28" style="background:#f4f6f9;">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+    <div class="reveal mb-16">
+      <span class="inline-block bg-navy/10 text-navy font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-4">
+        Global Standards
+      </span>
+      <h2 class="font-display font-900 uppercase text-navy text-5xl md:text-6xl leading-none accent-underline">
+        Core Safety Rules
+      </h2>
+      <p class="font-body text-slate-mid text-base md:text-lg max-w-xl mt-6">
+        Adopted from international road safety frameworks and applied by responsible drivers everywhere.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Card 1 -->
+      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
+        <div class="w-14 h-14 rounded-xl bg-orange-DEFAULT/10 flex items-center justify-center mb-5">
+          <i class="fas fa-tachometer-alt text-orange-DEFAULT text-2xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Speed Limits</h3>
+        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">Obey posted limits at all times. Speed is a factor in over 30% of fatal crashes. Reduce speed in residential zones to protect pedestrians and cyclists.</p>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-orange-DEFAULT font-body font-600">
+          <i class="fas fa-circle-info"></i> UN Global Road Safety Goal
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
+        <div class="w-14 h-14 rounded-xl bg-navy/10 flex items-center justify-center mb-5">
+          <i class="fas fa-mobile-screen-button text-navy text-2xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Zero Distractions</h3>
+        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">A 5-second glance at your phone at 60 km/h covers the length of a football field blindly. Put it down — no message is worth your life or another's.</p>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-navy font-body font-600">
+          <i class="fas fa-circle-info"></i> WHO Distracted Driving Report
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
+        <div class="w-14 h-14 rounded-xl bg-orange-DEFAULT/10 flex items-center justify-center mb-5">
+          <i class="fas fa-arrow-turn-right text-orange-DEFAULT text-2xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Signal Always</h3>
+        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">Indicate every lane change and turn, at least 3 seconds before the manoeuvre. Consistent signalling reduces side-impact collisions by up to 22%.</p>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-orange-DEFAULT font-body font-600">
+          <i class="fas fa-circle-info"></i> NHTSA Research Data
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
+        <div class="w-14 h-14 rounded-xl bg-navy/10 flex items-center justify-center mb-5">
+          <i class="fas fa-snowflake text-navy text-2xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Weather Speeds</h3>
+        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">Wet roads double your braking distance. Ice multiplies it tenfold. Reduce speed by 20–30% in rain and 50%+ on snow or ice. Headlights on in fog.</p>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-navy font-body font-600">
+          <i class="fas fa-circle-info"></i> IIHS Weather Study
+        </div>
+      </div>
+
+
+      <!-- Card 6 -->
+      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
+        <div class="w-14 h-14 rounded-xl bg-orange-DEFAULT/10 flex items-center justify-center mb-5">
+          <i class="fas fa-person-seat text-orange-DEFAULT text-2xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Buckle Up</h3>
+        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">Seatbelts reduce fatal injury risk by 45% for front-seat and 60% for rear-seat occupants. Every person in the vehicle — every trip, no exceptions.</p>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-orange-DEFAULT font-body font-600">
+          <i class="fas fa-circle-info"></i> NHTSA Restraint Data
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="reveal rule-card bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
+        <div class="w-14 h-14 rounded-xl bg-navy/10 flex items-center justify-center mb-5">
+          <i class="fas fa-person-walking text-navy text-2xl"></i>
+        </div>
+        <h3 class="font-display font-800 uppercase text-navy text-2xl mb-2 leading-none">Yield to Peds</h3>
+        <p class="font-body text-slate-mid text-sm leading-relaxed flex-1">Pedestrians are the most vulnerable road users. Always yield at crosswalks — even unmarked ones. Slow before intersections, expect the unexpected.</p>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-navy font-body font-600">
+          <i class="fas fa-circle-info"></i> Vision Zero Framework
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     INTERACTIVE TIPS
+════════════════════════════════════════════ -->
+<section class="py-20 md:py-28" style="background:#fff;">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+    <div class="reveal text-center mb-14">
+      <span class="inline-block bg-orange-DEFAULT/10 text-orange-DEFAULT font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-4">
+        Daily Habits
+      </span>
+      <h2 class="font-display font-900 uppercase text-navy text-5xl md:text-6xl leading-none accent-underline">
+        Quick-Check Tips
+      </h2>
+    </div>
+
+    <!-- Accordion tips -->
+    <div class="max-w-3xl mx-auto space-y-3 reveal">
+
+      <div class="tip-item rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors" onclick="toggleTip(this)">
+          <span class="flex items-center gap-3 font-display font-700 text-navy text-xl uppercase">
+            <i class="fas fa-mirror text-orange-DEFAULT w-5 text-center"></i>
+            Mirror Check Before Moving
+          </span>
+          <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
+        </button>
+        <div class="tip-panel max-h-0 overflow-hidden transition-all duration-300" style="background:#f8fafc;">
+          <div class="px-6 py-4 font-body text-slate-mid text-sm leading-relaxed border-t border-slate-100">
+            Adjust and check all three mirrors (left, right, rear) every time before pulling out. Check blind spots manually by turning your head — mirrors have a 15% blind zone on each side.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-item rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors" onclick="toggleTip(this)">
+          <span class="flex items-center gap-3 font-display font-700 text-navy text-xl uppercase">
+            <i class="fas fa-moon text-orange-DEFAULT w-5 text-center"></i>
+            Night Driving Essentials
+          </span>
+          <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
+        </button>
+        <div class="tip-panel max-h-0 overflow-hidden transition-all duration-300" style="background:#f8fafc;">
+          <div class="px-6 py-4 font-body text-slate-mid text-sm leading-relaxed border-t border-slate-100">
+            Use low beams in traffic. Never flash high beams at oncoming traffic. Reduce speed by 20% at night — your reaction distance often exceeds your headlight range. Take breaks every 2 hours to combat fatigue.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-item rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors" onclick="toggleTip(this)">
+          <span class="flex items-center gap-3 font-display font-700 text-navy text-xl uppercase">
+            <i class="fas fa-child text-orange-DEFAULT w-5 text-center"></i>
+            School Zone Protocol
+          </span>
+          <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
+        </button>
+        <div class="tip-panel max-h-0 overflow-hidden transition-all duration-300" style="background:#f8fafc;">
+          <div class="px-6 py-4 font-body text-slate-mid text-sm leading-relaxed border-t border-slate-100">
+            Always slow to the posted school zone speed — typically 25–40 km/h. Never pass a stopped school bus with flashing lights. Anticipate children moving unpredictably between vehicles.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-item rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors" onclick="toggleTip(this)">
+          <span class="flex items-center gap-3 font-display font-700 text-navy text-xl uppercase">
+            <i class="fas fa-truck-medical text-orange-DEFAULT w-5 text-center"></i>
+            Emergency Vehicle Response
+          </span>
+          <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
+        </button>
+        <div class="tip-panel max-h-0 overflow-hidden transition-all duration-300" style="background:#f8fafc;">
+          <div class="px-6 py-4 font-body text-slate-mid text-sm leading-relaxed border-t border-slate-100">
+            When you hear sirens — pull to the right and stop. Do not block intersections. Do not brake suddenly; signal and move methodically. Wait until the emergency vehicle passes fully before re-entering traffic.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-item rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+        <button class="tip-btn w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors" onclick="toggleTip(this)">
+          <span class="flex items-center gap-3 font-display font-700 text-navy text-xl uppercase">
+            <i class="fas fa-brain text-orange-DEFAULT w-5 text-center"></i>
+            Fatigue Warning Signs
+          </span>
+          <i class="fas fa-chevron-down text-slate-light transition-transform duration-300"></i>
+        </button>
+        <div class="tip-panel max-h-0 overflow-hidden transition-all duration-300" style="background:#f8fafc;">
+          <div class="px-6 py-4 font-body text-slate-mid text-sm leading-relaxed border-t border-slate-100">
+            Heavy eyelids, repeated yawning, drifting lanes, and missing exits are red-flag signs. Pull over at the next safe stop. A 20-minute nap restores alertness better than any caffeinated drink.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TKE COMMITMENT
+════════════════════════════════════════════ -->
+<section id="commitment" class="commitment-bg py-20 md:py-28 relative overflow-hidden">
+
+  <!-- Decorative elements -->
+  <div class="absolute inset-0 opacity-5 pointer-events-none"
+       style="background-image:repeating-linear-gradient(45deg,#F26522 0,#F26522 1px,transparent 0,transparent 50%); background-size:24px 24px;"></div>
+  <div class="absolute right-0 top-0 w-96 h-96 rounded-full opacity-5"
+       style="background:radial-gradient(circle,#F26522,transparent); transform:translate(40%,-40%);"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 md:px-12">
+
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Left -->
+      <div class="reveal">
+        <span class="inline-block bg-orange-DEFAULT/20 text-orange-light font-display font-700 uppercase tracking-widest text-xs px-4 py-1.5 rounded-full mb-6">
+          About TKE
+        </span>
+        <h2 class="font-display font-900 uppercase text-white text-5xl md:text-6xl leading-none mb-6">
+          TKE's Road<br/>
+          <span class="text-orange-DEFAULT">Safety</span><br/>
+          Commitment.
+        </h2>
+        <p class="font-body text-slate-light text-base leading-relaxed mb-5">
+          TKE believes that <strong class="text-white">every journey should end safely at home</strong>. We champion a culture of road responsibility.
+        </p>
+        <p class="font-body text-slate-light text-base leading-relaxed mb-8">
+           <em class="text-orange-DEFAULT">DriveSafeToGetHome</em> We all deserve to return home safely.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-5 py-3">
+            <i class="fas fa-globe text-orange-DEFAULT text-lg"></i>
+            <span class="font-body text-white text-sm font-600">Save other's </span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-5 py-3">
+            <i class="fas fa-graduation-cap text-orange-DEFAULT text-lg"></i>
+            <span class="font-body text-white text-sm font-600">Commitment</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-5 py-3">
+            <i class="fas fa-users text-orange-DEFAULT text-lg"></i>
+            <span class="font-body text-white text-sm font-600">Safer Roads</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right – Pledge card -->
+      <div class="reveal">
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-14 h-14 rounded-xl bg-orange-DEFAULT flex items-center justify-center flex-shrink-0 shadow-lg">
+              <span class="font-display font-900 text-white text-xl">TKE</span>
+            </div>
+            <div>
+              <p class="font-display font-800 text-white text-2xl uppercase leading-none">Sign the Pledge</p>
+              <p class="font-body text-slate-light text-sm">Commit to safe driving with TKE</p>
+            </div>
+          </div>
+
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3 font-body text-slate-light text-sm">
+              <i class="fas fa-circle-check text-orange-DEFAULT mt-0.5 flex-shrink-0"></i>
+              I will maintain a minimum 3-second following gap.
+            </li>
+            <li class="flex items-start gap-3 font-body text-slate-light text-sm">
+              <i class="fas fa-circle-check text-orange-DEFAULT mt-0.5 flex-shrink-0"></i>
+              I will never use my phone while driving.
+            </li>
+            <li class="flex items-start gap-3 font-body text-slate-light text-sm">
+              <i class="fas fa-circle-check text-orange-DEFAULT mt-0.5 flex-shrink-0"></i>
+              I will always buckle up and require passengers to do the same.
+            </li>
+            <li class="flex items-start gap-3 font-body text-slate-light text-sm">
+              <i class="fas fa-circle-check text-orange-DEFAULT mt-0.5 flex-shrink-0"></i>
+              I will share road safety knowledge with those I care about.
+            </li>
+          </ul>
+
+          <div class="space-y-3">
+            <input type="text" placeholder="Your Name"
+                   class="w-full bg-white/10 border border-white/20 text-white placeholder-slate-light rounded-xl px-4 py-3 font-body text-sm focus:outline-none focus:border-orange-DEFAULT transition-colors" />
+            <button onclick="submitPledge()"
+                    class="w-full bg-orange-DEFAULT text-white font-display font-700 uppercase tracking-wider py-3.5 rounded-xl hover:bg-orange-light transition-colors shadow-lg flex items-center justify-center gap-2 text-base">
+              <i class="fas fa-handshake"></i>
+              <span>I Take This Pledge</span>
+            </button>
+          </div>
+
+          <p id="pledge-msg" class="mt-3 text-center font-body text-sm h-5"></p>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer style="background:#060f1f;">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-16">
+
+    <div class="grid md:grid-cols-3 gap-12 mb-12">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-orange-DEFAULT flex items-center justify-center">
+            <span class="font-display font-900 text-white text-sm">TKE</span>
+          </div>
+          <div>
+            <p class="font-display font-800 text-white text-lg leading-none">DriveSafeToGetHome</p>
+          </div>
+        </div>
+        <p class="font-body text-slate-light text-sm leading-relaxed max-w-xs">
+          People tend to drive more carefully when they feel watched, just putting up signs that say “You are being monitored” can actually reduce speeding, even if no cameras are there
+        </p>
+        <div class="flex gap-3 mt-6">
+          <a href="https://x.com/TKE_Global" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-orange-DEFAULT hover:text-orange-DEFAULT text-slate-light transition-colors">
+            <i class="fab fa-twitter text-sm"></i>
+          </a>
+          </a>
+          <a href="https://www.linkedin.com/company/tke-global" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-orange-DEFAULT hover:text-orange-DEFAULT text-slate-light transition-colors">
+            <i class="fab fa-linkedin-in text-sm"></i>
+          </a>
+          <a href="https://www.facebook.com/TKE.Global" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-orange-DEFAULT hover:text-orange-DEFAULT text-slate-light transition-colors">
+            <i class="fab fa-facebook-f text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <p class="font-display font-700 uppercase text-white tracking-widest text-sm mb-5">Quick Links</p>
+        <ul class="space-y-2">
+          <li><a href="#three-second" class="font-body text-slate-light text-sm hover:text-orange-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-orange-DEFAULT/50"></i> The 3-Second Rule</a></li>
+          <li><a href="#global-rules" class="font-body text-slate-light text-sm hover:text-orange-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-orange-DEFAULT/50"></i> Global Safety Rules</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div>
+        <p class="font-display font-700 uppercase text-white tracking-widest text-sm mb-5">Resources</p>
+        <ul class="space-y-2">
+          <li><a href="https://www.who.int/health-topics/road-safety#tab=tab_1" target="_blank" rel="noopener" class="font-body text-slate-light text-sm hover:text-orange-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-external-link text-xs text-orange-DEFAULT/50"></i> WHO Road Safety</a></li>
+          <li><a href="https://u.ae/en/information-and-services/justice-safety-and-the-law/road-safety/new-traffic-laws-and-fines" target="_blank" rel="noopener" class="font-body text-slate-light text-sm hover:text-orange-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-external-link text-xs text-orange-DEFAULT/50"></i> NHTSA (US)</a></li>
+          <li><a href="https://www.iihs.org" target="_blank" rel="noopener" class="font-body text-slate-light text-sm hover:text-orange-DEFAULT transition-colors flex items-center gap-2"><i class="fas fa-external-link text-xs text-orange-DEFAULT/50"></i> IIHS Research</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-body text-slate-light text-xs">
+        DriveSafeToGetHome.
+      </p>
+      <p class="font-body text-slate-light text-xs flex items-center gap-1.5">
+        <i class="fas fa-heart text-orange-DEFAULT text-xs"></i>
+        Drive Safe and Get Home!
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+  /* ── Mobile menu ── */
+  const menuBtn  = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon   = document.getElementById('menu-icon');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    menuIcon.className = mobileMenu.classList.contains('open')
+      ? 'fas fa-xmark text-xl text-white'
+      : 'fas fa-bars text-xl text-white';
+  });
+
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    menuIcon.className = 'fas fa-bars text-xl text-white';
+  }
+
+  /* ── 3-Second Timer ── */
+  let timerRunning = false;
+  let timerInterval = null;
+
+  function startTimer() {
+    if (timerRunning) return;
+    timerRunning = true;
+
+    const ring   = document.getElementById('timer-ring');
+    const count  = document.getElementById('timer-count');
+    const btn    = document.getElementById('timer-btn');
+    const icon   = document.getElementById('timer-icon');
+    const label  = document.getElementById('timer-label');
+    const msg    = document.getElementById('timer-msg');
+
+    // Reset
+    ring.style.transition = 'none';
+    ring.style.strokeDashoffset = '283';
+    count.textContent = '3';
+    msg.textContent = '';
+    btn.disabled = true;
+    btn.classList.add('opacity-60');
+    icon.className = 'fas fa-spinner fa-spin';
+    label.textContent = 'Counting…';
+
+    // Force reflow then animate
+    void ring.getBoundingClientRect();
+    ring.style.transition = 'stroke-dashoffset 3s linear';
+    ring.style.strokeDashoffset = '0';
+
+    let remaining = 3;
+    count.textContent = remaining;
+
+    timerInterval = setInterval(() => {
+      remaining--;
+      count.textContent = remaining > 0 ? remaining : '✓';
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+        icon.className = 'fas fa-redo';
+        label.textContent = 'Try Again';
+        msg.innerHTML = '<span class="text-green-500 font-600">✓ Safe gap maintained — well done!</span>';
+        ring.style.strokeDashoffset = '0';
+      }
+    }, 1000);
+  }
+
+  /* ── Accordion tips ── */
+  function toggleTip(btn) {
+    const panel  = btn.nextElementSibling;
+    const icon   = btn.querySelector('.fa-chevron-down');
+    const isOpen = panel.style.maxHeight && panel.style.maxHeight !== '0px';
+
+    // Close all
+    document.querySelectorAll('.tip-panel').forEach(p => { p.style.maxHeight = '0px'; });
+    document.querySelectorAll('.tip-btn .fa-chevron-down').forEach(i => { i.style.transform = 'rotate(0deg)'; });
+
+    if (!isOpen) {
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      icon.style.transform = 'rotate(180deg)';
+    }
+  }
+
+  /* ── Pledge ── */
+  function submitPledge() {
+    const input = document.querySelector('#commitment input');
+    const msg   = document.getElementById('pledge-msg');
+    const name  = input.value.trim();
+    if (!name) {
+      msg.innerHTML = '<span class="text-orange-400">Please enter your name to sign the pledge.</span>';
+      return;
+    }
+    msg.innerHTML = `<span class="text-green-400">🎉 Thank you, ${name}! Your pledge has been recorded.</span>`;
+    input.value = '';
+    input.disabled = true;
+    document.querySelector('#commitment button').textContent = '✓ Pledge Signed!';
+    document.querySelector('#commitment button').classList.add('bg-green-500');
+    document.querySelector('#commitment button').classList.remove('bg-orange-DEFAULT');
+  }
+
+  /* ── Scroll reveal ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ── Navbar background change on scroll ── */
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(11,30,63,0.98)';
+    } else {
+      nav.style.background = 'rgba(11,30,63,0.92)';
+    }
+  });
+</script>
+</body>
+</html>
